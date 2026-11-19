@@ -2508,16 +2508,64 @@ app.get('/api/admin/settings', requireAdmin, async (_req, res) => {
     if (!supabaseAdmin) return res.status(503).json({ error: 'Server not configured.' });
 
     return res.json({
-      marketplaceName: 'DILAAL',
+      marketplaceName: process.env.MARKETPLACE_NAME || 'DILAAL',
       escrowMode: process.env.ESCROW_MODE || 'sandbox_pilot',
-      registrationEnabled: true,
-      emailConfirmationRequired: false,
-      defaultCurrency: 'USD',
-      supportedPaymentMethods: ['evc_plus', 'zaad', 'sahal', 'edahab', 'mpesa', 'card_stripe', 'bank_wire'],
+      registrationEnabled: process.env.REGISTRATION_ENABLED !== 'false',
+      emailConfirmationRequired: process.env.EMAIL_CONFIRMATION_REQUIRED === 'true',
+      defaultCurrency: process.env.DEFAULT_CURRENCY || 'USD',
+      supportedPaymentMethods: (process.env.SUPPORTED_PAYMENT_METHODS || 'evc_plus,zaad,sahal,edahab,mpesa,card_stripe,bank_wire')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
     });
   } catch (err) {
     console.error('[DILAAL] admin settings failed:', err);
     return res.status(500).json({ error: 'Failed to load settings.' });
+  }
+});
+
+app.put('/api/admin/settings', requireAdmin, async (req, res) => {
+  try {
+    if (!supabaseAdmin) return res.status(503).json({ error: 'Server not configured.' });
+
+    const body = req.body ?? {};
+    if (typeof body.marketplaceName === 'string' && body.marketplaceName.trim()) {
+      process.env.MARKETPLACE_NAME = body.marketplaceName.trim();
+    }
+    if (typeof body.escrowMode === 'string' && body.escrowMode.trim()) {
+      process.env.ESCROW_MODE = body.escrowMode.trim();
+    }
+    if (typeof body.registrationEnabled === 'boolean') {
+      process.env.REGISTRATION_ENABLED = String(body.registrationEnabled);
+    }
+    if (typeof body.emailConfirmationRequired === 'boolean') {
+      process.env.EMAIL_CONFIRMATION_REQUIRED = String(body.emailConfirmationRequired);
+    }
+    if (typeof body.defaultCurrency === 'string' && body.defaultCurrency.trim()) {
+      process.env.DEFAULT_CURRENCY = body.defaultCurrency.trim().toUpperCase();
+    }
+    if (Array.isArray(body.supportedPaymentMethods)) {
+      const methods = body.supportedPaymentMethods
+        .filter((m: unknown): m is string => typeof m === 'string' && m.trim().length > 0)
+        .map((m: string) => m.trim());
+      if (methods.length > 0) process.env.SUPPORTED_PAYMENT_METHODS = methods.join(',');
+    }
+
+    return res.json({
+      marketplaceName: process.env.MARKETPLACE_NAME || 'DILAAL',
+      escrowMode: process.env.ESCROW_MODE || 'sandbox_pilot',
+      registrationEnabled: process.env.REGISTRATION_ENABLED !== 'false',
+      emailConfirmationRequired: process.env.EMAIL_CONFIRMATION_REQUIRED === 'true',
+      defaultCurrency: process.env.DEFAULT_CURRENCY || 'USD',
+      supportedPaymentMethods: (process.env.SUPPORTED_PAYMENT_METHODS || 'evc_plus,zaad,sahal,edahab,mpesa,card_stripe,bank_wire')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      note: 'Updated for this running server process. Persist values in deployment environment variables for durability.',
+    });
+  } catch (err) {
+    console.error('[DILAAL] admin settings update failed:', err);
+    return res.status(500).json({ error: 'Failed to update settings.' });
   }
 });
 

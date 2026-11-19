@@ -9,27 +9,52 @@ jobs:
   web:
     name: Web (typecheck + build)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: diaal-main
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: diaal-main/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm test --if-present
+      - run: npm run build
+
+  admin:
+    name: Admin (typecheck + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test --if-present
       - run: npm run build
 
   expo:
     name: Expo app (typecheck)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: diaal-main/expo-app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: expo-app/package-lock.json
+          cache-dependency-path: diaal-main/expo-app/package-lock.json
       - run: npm ci
-        working-directory: expo-app
       - run: npm run typecheck
-        working-directory: expo-app
+      - run: npm test --if-present

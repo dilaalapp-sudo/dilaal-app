@@ -1,45 +1,45 @@
-# DILAAL — Expo React Native App
+﻿# DILAAL — Expo React Native App
 
-This folder (`expo-app/`) contains the complete mobile React Native Expo port of the DILAAL Verified Real Estate & Sovereign Escrow Marketplace.
+Mobile client (Expo / React Native) for the DILAAL marketplace.
 
----
+## Prerequisites
+- Node.js 18+
+- npm
+- Expo Go (for quick device testing) and/or Android Studio + Android SDK for local builds
 
-## 🚀 Quick Start Guide
-
-### 1. Prerequisites
-- [Node.js 18+](https://nodejs.org/) installed on your machine
-- [Expo Go](https://expo.dev/go) app installed on your physical iPhone or Android device
-
-### 2. Install Dependencies
-Open a terminal in the project directory:
+## Setup
 ```bash
 cd expo-app
 npm install
 ```
 
-### 3. Start the Development Server
+## Development
 ```bash
-npx expo start
+npm start          # Expo dev server (Expo Go)
+npm run start:dev  # dev client
+npm run android    # launch on Android
+npm run ios        # launch on iOS
+npm run web        # web preview
+npm run typecheck
+npm test           # run unit tests
 ```
 
-### 4. Open on Your Device
-- **iOS**: Open the Camera app on your iPhone and scan the QR code displayed in your terminal to open in Expo Go.
-- **Android**: Open the Expo Go app on your Android device and scan the terminal QR code.
-- **Web preview**: Press `w` in the terminal to view in your desktop browser.
+## Environment & Integrations
+- Configure Supabase and API endpoints via the app's environment/config (`src/lib/supabase.ts`, `src/lib/apiBase.ts`, and any `.env`/EAS secrets as applicable).
+- **Push notifications:** require Expo project/EAS setup, platform credentials, and a backend push sender.
+- **Calls/real-time features:** may require additional native config/credentials depending on provider.
+- **Maps/location:** require platform permissions and any provider keys used by the map implementation.
 
----
+## Building APK/AAB
+- **EAS Build (recommended):** `eas build -p android --profile preview` (APK) or `production` (AAB). Requires `eas-cli` and Expo account.
+- **Local Gradle build (prebuilt `android/` present):**
+  ```bash
+  cd android
+  ./gradlew assembleDebug    # debug APK
+  ./gradlew assembleRelease  # release APK (signing config required for store-ready builds)
+  ```
+  Outputs under `android/app/build/outputs/apk/`.
 
-## 📱 Features Included
-- **Pure Email & Password Authentication**: Full Sign In & Sign Up flow using Supabase Auth with AsyncStorage session persistence.
-- **5-Tab Navigation Architecture**:
-  - `Home`: Verified listings, cadastral trust badges, categories carousel, and live Supabase queries.
-  - `Search`: Real-time keyword filtering across title deeds and cities.
-  - `Post`: Cadastral submission form with asking price, category, and parcel details.
-  - `Chat`: Direct communication channel with licensed homeland brokers.
-  - `Profile`: User KYC status, platform role selector, jurisdiction options, and secure sign-out.
-- **Detailed Asset View**: High-resolution imagery, verified cadastre labels, specifications (beds/baths/area), and Sharia escrow initiation.
-
----
-
-## 🗄️ Supabase Backend Integration
-The app connects to the live Supabase PostgreSQL database (`usrqtgobuylkhwblpjnb`) with sovereign Sharia escrow tracking and cadastral title verification.
+## Release Notes
+- Do not commit large binaries (APKs/AABs) to Git; use GitHub Releases or artifact storage. See root `.gitattributes` and `RELEASES.md` if using Git LFS.
+- Ensure Play Store assets, privacy policy URL, and data safety declarations match actual app behavior.
