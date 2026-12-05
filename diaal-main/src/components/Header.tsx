@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({
   showBack = false,
   onBack,
 }) => {
-  const { notifications } = useApp();
+  const { notifications, t } = useApp();
   const unreadCount = notifications.filter((notification) => notification.unread).length;
 
   return (
@@ -24,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
           {showBack && onBack ? (
             <button
               onClick={onBack}
-              aria-label="Back"
+              aria-label={t("back","Back")}
               className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] -ml-1 flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer shrink-0"
             >
               <span className="material-symbols-outlined text-[22px] sm:text-[24px] rtl:rotate-180">arrow_back</span>
@@ -34,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onHomeClick}
-            aria-label="Go to home"
+            aria-label={t("goHome","Go to home")}
             className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 cursor-pointer"
           >
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-700 dark:bg-emerald-600 flex items-center justify-center text-white shadow-xs shrink-0">
@@ -47,7 +47,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         <button
-          aria-label="Notifications"
+          aria-label={t("notifications","Notifications")}
           onClick={onNotificationsClick}
           className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors relative cursor-pointer shrink-0"
         >

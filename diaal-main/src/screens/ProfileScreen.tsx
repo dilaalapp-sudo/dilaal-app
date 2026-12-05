@@ -172,10 +172,10 @@ export const ProfileScreen: React.FC = () => {
               setIsEditProfileOpen(true);
             }}
             className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-outline-variant/20"
-            title="Edit Profile"
+            title={t('editProfile', 'Edit Profile')}
           >
             <span className="material-symbols-outlined text-[15px] text-primary">edit</span>
-            <span className="hidden xs:inline">Edit</span>
+            <span className="hidden xs:inline">{t('editButton', 'Edit')}</span>
           </button>
 
           {/* Avatar with edit trigger */}
@@ -199,7 +199,7 @@ export const ProfileScreen: React.FC = () => {
                 setCustomAvatarUrl(userPic);
                 setIsAvatarModalOpen(true);
               }}
-              aria-label="Change photo"
+              aria-label={t('changePhoto', 'Change photo')}
               className="absolute bottom-0 right-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer hover:bg-tertiary-container"
             >
               <span className="material-symbols-outlined text-[15px] sm:text-[16px]">photo_camera</span>
@@ -341,9 +341,9 @@ export const ProfileScreen: React.FC = () => {
                 <span className="text-xs sm:text-sm font-bold text-on-surface truncate">
                   {t('savedListings', 'Saved Listings')}
                 </span>
-                <span className="text-[11px] text-on-surface-variant">
-                  {language === 'so' ? 'Hantida La Keydiyey' : language === 'ar' ? 'الأصول المحفوظة' : 'Bookmarked assets'}
-                </span>
+                  <span className="text-[11px] text-on-surface-variant">
+                    {t('bookmarkedAssets', 'Bookmarked assets')}
+                  </span>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -436,10 +436,10 @@ export const ProfileScreen: React.FC = () => {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => {
-                      setUserRole(item.id as UserRole);
-                      showToast(`Switched perspective to: ${item.label}`);
-                    }}
+                      onClick={() => {
+                        setUserRole(item.id as UserRole);
+                        showToast(t('switchedPerspectiveToast', 'Switched perspective to: ') + item.label);
+                      }}
                     className={`py-2 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       userRole === item.id
                         ? 'bg-primary text-on-primary shadow-xs font-bold'
@@ -478,7 +478,7 @@ export const ProfileScreen: React.FC = () => {
                   onChange={(e) => {
                     const nextCountry = e.target.value as CountryCode;
                     setSelectedCountry(nextCountry);
-                    showToast(`Jurisdiction set to: ${SUPPORTED_COUNTRIES[nextCountry]?.name || nextCountry}`);
+                    showToast(t('jurisdictionSetToast', 'Jurisdiction set to: ') + (SUPPORTED_COUNTRIES[nextCountry]?.name || nextCountry));
                   }}
                   className="w-full appearance-none px-3.5 py-3 pr-10 rtl:pr-3.5 rtl:pl-10 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface text-xs sm:text-sm font-bold focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-all shadow-xs"
                 >
@@ -516,10 +516,10 @@ export const ProfileScreen: React.FC = () => {
               <div className="flex gap-1 bg-surface-container-low p-1 rounded-2xl border border-outline-variant/20 shrink-0 self-start sm:self-auto">
                 <button
                   type="button"
-                  onClick={() => {
-                    setAreaUnit('sqm');
-                    showToast('Unit changed to square meters (m²)');
-                  }}
+                    onClick={() => {
+                      setAreaUnit('sqm');
+                      showToast(t('unitChangedMetricToast', 'Unit changed to square meters (m²)'));
+                    }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     areaUnit === 'sqm'
                       ? 'bg-primary text-on-primary shadow-xs'
@@ -527,14 +527,14 @@ export const ProfileScreen: React.FC = () => {
                   }`}
                 >
                   <span>m²</span>
-                  <span className="text-[10px] opacity-80">(Metric)</span>
+                  <span className="text-[10px] opacity-80">{t('metricUnitLabel', 'Metric')}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setAreaUnit('sqft');
-                    showToast('Unit changed to square feet (sqft)');
-                  }}
+                    onClick={() => {
+                      setAreaUnit('sqft');
+                      showToast(t('unitChangedImperialToast', 'Unit changed to square feet (sqft)'));
+                    }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     areaUnit === 'sqft'
                       ? 'bg-primary text-on-primary shadow-xs'
@@ -542,7 +542,7 @@ export const ProfileScreen: React.FC = () => {
                   }`}
                 >
                   <span>sqft</span>
-                  <span className="text-[10px] opacity-80">(Imperial)</span>
+                  <span className="text-[10px] opacity-80">{t('imperialUnitLabel', 'Imperial')}</span>
                 </button>
               </div>
             </div>
@@ -637,7 +637,7 @@ export const ProfileScreen: React.FC = () => {
               }
             }}
             className="w-full bg-surface-container-lowest rounded-2xl p-3.5 sm:p-4 shadow-xs border border-outline-variant/15 flex items-center justify-between gap-3 hover:bg-surface-container-low active:scale-[0.99] transition-all text-left cursor-pointer select-none"
-            title="Change interface language"
+            title={t('changeInterfaceLanguage', 'Change interface language')}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 text-primary-container">
@@ -647,18 +647,18 @@ export const ProfileScreen: React.FC = () => {
                 <span className="text-xs sm:text-sm font-bold text-on-surface truncate">
                   {t('interfaceLanguage', 'Interface Language')}
                 </span>
-                <span className="text-[11px] text-on-surface-variant">
-                  {language === 'so'
-                    ? 'Af-Soomaali, English & العربية'
-                    : language === 'ar'
-                    ? 'العربية، الصومالية، الإنجليزية'
-                    : 'English, Af-Soomaali & العربية'}
-                </span>
+                  <span className="text-[11px] text-on-surface-variant">
+                    {language === 'so'
+                      ? t('languageOptionsSo', 'Af-Soomaali, English & العربية')
+                      : language === 'ar'
+                      ? t('languageOptionsAr', 'العربية، الصومالية، الإنجليزية')
+                      : t('languageOptionsEn', 'English, Af-Soomaali & العربية')}
+                  </span>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <span className="px-3 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-bold">
-                {language === 'so' ? 'Soomaali' : language === 'ar' ? 'العربية' : 'English'}
+                {language === 'so' ? t('langNameSo', 'Soomaali') : language === 'ar' ? t('langNameAr', 'العربية') : t('langNameEn', 'English')}
               </span>
               <span className="material-symbols-outlined text-outline text-[18px] rtl:rotate-180">chevron_right</span>
             </div>
@@ -676,7 +676,7 @@ export const ProfileScreen: React.FC = () => {
               }
             }}
             className="w-full bg-surface-container-lowest rounded-2xl p-3.5 sm:p-4 shadow-xs border border-outline-variant/15 flex items-center justify-between gap-3 hover:bg-surface-container-low active:scale-[0.99] transition-all text-left cursor-pointer select-none"
-            title="Change default display currency"
+            title={t('changeDefaultCurrency', 'Change default display currency')}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 text-primary-container">
@@ -703,17 +703,17 @@ export const ProfileScreen: React.FC = () => {
             tabIndex={0}
             onClick={() => {
               toggleDarkMode();
-              showToast(isDarkMode ? 'Light mode enabled' : 'Dark mode enabled');
+              showToast(isDarkMode ? t('lightModeEnabledToast', 'Light mode enabled') : t('darkModeEnabledToast', 'Dark mode enabled'));
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 toggleDarkMode();
-                showToast(isDarkMode ? 'Light mode enabled' : 'Dark mode enabled');
+                showToast(isDarkMode ? t('lightModeEnabledToast', 'Light mode enabled') : t('darkModeEnabledToast', 'Dark mode enabled'));
               }
             }}
             className="w-full bg-surface-container-lowest rounded-2xl p-3.5 sm:p-4 shadow-xs border border-outline-variant/15 flex items-center justify-between gap-3 hover:bg-surface-container-low active:scale-[0.99] transition-all text-left cursor-pointer select-none"
-            title="Toggle Dark Mode"
+            title={t('toggleDarkMode', 'Toggle Dark Mode')}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 text-primary-container">
@@ -725,19 +725,19 @@ export const ProfileScreen: React.FC = () => {
                 <span className="text-xs sm:text-sm font-bold text-on-surface truncate">
                   {t('darkMode', 'Dark Mode')}
                 </span>
-                <span className="text-[11px] text-on-surface-variant">
-                  {language === 'so'
-                    ? isDarkMode
-                      ? 'Daaran (Dark Mode)'
-                      : 'Damsan (Light Mode)'
-                    : language === 'ar'
-                    ? isDarkMode
-                      ? 'مفعل (Dark Mode)'
-                      : 'معطل (Light Mode)'
-                    : isDarkMode
-                    ? 'Active (Dark Theme)'
-                    : 'Inactive (Light Theme)'}
-                </span>
+                  <span className="text-[11px] text-on-surface-variant">
+                    {language === 'so'
+                      ? isDarkMode
+                        ? t('darkModeActiveSo', 'Daaran (Dark Mode)')
+                        : t('darkModeInactiveSo', 'Damsan (Light Mode)')
+                      : language === 'ar'
+                      ? isDarkMode
+                        ? t('darkModeActiveAr', 'مفعل (Dark Mode)')
+                        : t('darkModeInactiveAr', 'معطل (Light Mode)')
+                      : isDarkMode
+                      ? t('darkModeActiveEn', 'Active (Dark Theme)')
+                      : t('darkModeInactiveEn', 'Inactive (Light Theme)')}
+                  </span>
               </div>
             </div>
 
@@ -845,7 +845,7 @@ export const ProfileScreen: React.FC = () => {
               <div className="flex items-center justify-between pb-2 border-b border-surface-container">
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-xl">manage_accounts</span>
-                  <h3 className="text-sm font-bold text-on-surface">Edit Profile Details</h3>
+                  <h3 className="text-sm font-bold text-on-surface">{t('editProfileModalTitle2', 'Edit Profile Details')}</h3>
                 </div>
                 <button
                   type="button"
@@ -947,7 +947,7 @@ export const ProfileScreen: React.FC = () => {
 
               {/* Add New Quick Alert */}
               <div className="p-3 rounded-2xl bg-surface-container flex flex-col gap-2">
-                <span className="text-[11px] font-bold text-on-surface">Create New Market Alert:</span>
+                <span className="text-[11px] font-bold text-on-surface">{t('createMarketAlert', 'Create New Market Alert:')}</span>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -962,7 +962,7 @@ export const ProfileScreen: React.FC = () => {
                       if (!newSearchQuery.trim()) return;
                       saveCurrentSearch(newSearchQuery.trim());
                       setNewSearchQuery('');
-                      showToast('New search alert saved');
+                      showToast(t('searchAlertSavedToast', 'New search alert saved'));
                     }}
                     className="px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-bold shrink-0 cursor-pointer hover:bg-primary-container"
                   >
@@ -988,28 +988,28 @@ export const ProfileScreen: React.FC = () => {
                       >
                         <h4 className="text-xs font-bold text-on-surface truncate">{s.name}</h4>
                         <p className="text-[10px] text-on-surface-variant truncate">
-                          {s.query ? `Query: "${s.query}"` : 'All matches in category'}
+                          {s.query ? t('queryLabel', 'Query: ') + `"${s.query}"` : t('allMatchesInCategory', 'All matches in category')}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsSavedSearchesModalOpen(false);
-                            handleAlertClick(s.query || s.name);
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary text-[10px] font-bold cursor-pointer"
-                        >
-                          Run
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsSavedSearchesModalOpen(false);
+                              handleAlertClick(s.query || s.name);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary text-[10px] font-bold cursor-pointer"
+                          >
+                            {t('runButton', 'Run')}
+                          </button>
                         <button
                           type="button"
                           onClick={() => {
                             deleteSavedSearch(s.id);
-                            showToast('Alert removed');
+                            showToast(t('alertRemovedToast', 'Alert removed'));
                           }}
                           className="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-error hover:bg-error-container cursor-pointer"
-                          title="Delete alert"
+                          title={t('deleteAlert', 'Delete alert')}
                         >
                           <span className="material-symbols-outlined text-[15px]">delete</span>
                         </button>
@@ -1084,13 +1084,13 @@ export const ProfileScreen: React.FC = () => {
                 <div className="p-6 text-center flex flex-col items-center gap-2">
                   <span className="material-symbols-outlined text-outline text-3xl">add_home_work</span>
                   <p className="text-xs text-on-surface font-bold">{t('noPropertiesListed', 'No Properties Listed Yet')}</p>
-                  <p className="text-[11px] text-on-surface-variant max-w-xs">
-                    {language === 'so'
-                      ? 'Weli ma aadan soo gelin wax hanti ah xogtaada Supabase.'
-                      : language === 'ar'
-                      ? 'لم تقم بنشر أي عقارات في قاعدة بيانات سوبابيز حتى الآن.'
-                      : 'You have not published any properties to your live Supabase database yet.'}
-                  </p>
+                      <p className="text-[11px] text-on-surface-variant max-w-xs">
+                        {language === 'so'
+                          ? t('noPropertiesListedDescSo', 'Weli ma aadan soo gelin wax hanti ah xogtaada Supabase.')
+                          : language === 'ar'
+                          ? t('noPropertiesListedDescAr', 'لم تقم بنشر أي عقارات في قاعدة بيانات سوبابيز حتى الآن.')
+                          : t('noPropertiesListedDescEn', 'You have not published any properties to your live Supabase database yet.')}
+                      </p>
                 </div>
               )}
 
@@ -1160,10 +1160,10 @@ export const ProfileScreen: React.FC = () => {
                         onClick={(e) => {
                           e.stopPropagation();
                           toggleFavorite(l.id);
-                          showToast('Listing removed from saved');
+                          showToast(t('listingRemovedToast', 'Listing removed from saved'));
                         }}
                         className="text-error hover:scale-110 p-1 cursor-pointer"
-                        title="Remove"
+                        title={t('remove', 'Remove')}
                       >
                         <span className="material-symbols-outlined text-sm">delete</span>
                       </button>
@@ -1342,18 +1342,18 @@ export const ProfileScreen: React.FC = () => {
 
               <div className="flex flex-col gap-2">
                 {[
-                  { id: 'so', label: 'Af-Soomaali', sub: 'Soomaali (Dalka & Qurbaha)' },
-                  { id: 'en', label: 'English', sub: 'Global Diaspora Edition' },
-                  { id: 'ar', label: 'العربية', sub: 'Arabic (الخليج والصومال)' },
+                  { id: 'so', label: t('langNameSo', 'Af-Soomaali'), sub: t('langSubSo', 'Soomaali (Dalka & Qurbaha)') },
+                  { id: 'en', label: t('langNameEn', 'English'), sub: t('langSubEn', 'Global Diaspora Edition') },
+                  { id: 'ar', label: t('langNameAr', 'العربية'), sub: t('langSubAr', 'Arabic (الخليج والصومال)') },
                 ].map((item) => (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => {
-                      setLanguage(item.id as Language);
-                      setIsLangModalOpen(false);
-                      showToast(`Language set to: ${item.label}`);
-                    }}
+                      onClick={() => {
+                        setLanguage(item.id as Language);
+                        setIsLangModalOpen(false);
+                        showToast(t('languageSetToast', 'Language set to: ') + item.label);
+                      }}
                     className={`p-3 rounded-xl flex items-center justify-between text-left rtl:text-right transition-colors cursor-pointer ${
                       language === item.id
                         ? 'bg-primary-container text-on-primary font-bold'
@@ -1412,11 +1412,11 @@ export const ProfileScreen: React.FC = () => {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => {
-                      setCurrency(item.id as Currency);
-                      setIsCurrencyModalOpen(false);
-                      showToast(`Currency set to: ${item.label}`);
-                    }}
+                      onClick={() => {
+                        setCurrency(item.id as Currency);
+                        setIsCurrencyModalOpen(false);
+                        showToast(t('currencySetToast', 'Currency set to: ') + item.label);
+                      }}
                     className={`p-3 rounded-xl flex items-center justify-between text-left transition-colors cursor-pointer ${
                       currency === item.id
                         ? 'bg-primary-container text-on-primary font-bold'
@@ -1462,7 +1462,7 @@ export const ProfileScreen: React.FC = () => {
                 <div className="w-20 h-20 rounded-full overflow-hidden shadow-md ring-2 ring-primary bg-primary-fixed flex items-center justify-center">
                   {customAvatarUrl.trim() || userPic ? (
                     <img
-                      alt="Preview"
+                      alt={t('preview', 'Preview')}
                       className="w-full h-full object-cover"
                       src={customAvatarUrl.trim() || userPic}
                     />

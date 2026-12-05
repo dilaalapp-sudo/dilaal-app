@@ -87,6 +87,7 @@ export interface PropertyListing {
   moderationStatus: ModerationStatus;
   ownerId?: string;
   reportsCount?: number;
+  timeAvailable?: string;
   createdAt?: string;
   updatedAt?: string;
   categorySpecs?: {

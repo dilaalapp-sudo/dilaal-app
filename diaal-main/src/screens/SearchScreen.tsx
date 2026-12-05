@@ -224,7 +224,7 @@ export const SearchScreen: React.FC = () => {
                 search
               </span>
               <input
-                aria-label="Search destinations or assets"
+                aria-label={t('searchDestinationsOrAssets', 'Search destinations or assets')}
                 className="w-full bg-transparent text-xs sm:text-sm font-semibold text-on-surface focus:outline-none placeholder:text-outline truncate"
                 type="text"
                 value={searchFilter.query}
@@ -237,7 +237,7 @@ export const SearchScreen: React.FC = () => {
                 <button
                   onClick={() => setSearchFilter((prev) => ({ ...prev, query: '' }))}
                   className="w-5 h-5 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-container-highest cursor-pointer shrink-0"
-                  title="Clear search"
+                  title={t('clearSearch', 'Clear search')}
                 >
                   <span className="material-symbols-outlined text-[13px]">close</span>
                 </button>
@@ -252,7 +252,7 @@ export const SearchScreen: React.FC = () => {
                   ? 'bg-primary text-on-primary border-primary shadow-sm'
                   : 'bg-surface-container-lowest text-on-surface border-outline-variant/25 hover:bg-surface-container'
               }`}
-              title="Open filters"
+              title={t('openFilters', 'Open filters')}
             >
               <span className="material-symbols-outlined text-[18px]">tune</span>
               <span className="hidden xs:inline">{t('searchFilterTitle', 'Filters')}</span>
@@ -266,12 +266,12 @@ export const SearchScreen: React.FC = () => {
             {/* Save Search Button */}
             <button
               onClick={() => {
-                saveCurrentSearch(searchFilter.query ? `Search: ${searchFilter.query}` : 'Custom Filter Alert');
-                setMapToast('Search saved to alerts');
+                saveCurrentSearch(searchFilter.query ? `Search: ${searchFilter.query}` : t('customFilterAlert', 'Custom Filter Alert'));
+                setMapToast(t('searchSavedToAlerts', 'Search saved to alerts'));
                 setTimeout(() => setMapToast(null), 2000);
               }}
               className="min-h-[44px] px-3 rounded-2xl border border-outline-variant/25 bg-surface-container-lowest hover:bg-surface-container text-on-surface flex items-center gap-1 text-xs font-semibold cursor-pointer shrink-0"
-              title="Save current search criteria"
+              title={t('saveCurrentSearchCriteria', 'Save current search criteria')}
             >
               <span className="material-symbols-outlined text-[17px] text-primary">bookmark_add</span>
               <span className="hidden sm:inline">{t('saveSearch', 'Save Alert')}</span>
@@ -321,7 +321,7 @@ export const SearchScreen: React.FC = () => {
           {/* Sub-row 2: Country Jurisdictions */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {[
-              { code: 'all', label: 'Global (All)' },
+              { code: 'all', label: t('globalAll', 'Global (All)') },
               { code: 'SO', label: '🇸🇴 Somalia' },
               { code: 'KE', label: '🇰🇪 Kenya' },
               { code: 'AE', label: '🇦🇪 UAE' },
@@ -397,10 +397,10 @@ export const SearchScreen: React.FC = () => {
             <div className="absolute top-3 right-3 flex flex-col gap-2 z-20">
               {/* Recenter */}
               <button
-                aria-label="Recenter Map"
+                aria-label={t('recenterMap', 'Recenter Map')}
                 onClick={handleRecenter}
                 className="w-10 h-10 rounded-2xl bg-surface-container-lowest text-on-surface shadow-md flex items-center justify-center hover:bg-surface-container active:scale-95 transition-all cursor-pointer border border-outline-variant/20"
-                title="Recenter Map"
+                title={t('recenterMap', 'Recenter Map')}
               >
                 <span className="material-symbols-outlined text-[20px] text-primary">
                   my_location
@@ -409,14 +409,14 @@ export const SearchScreen: React.FC = () => {
 
               {/* Satellite Toggle */}
               <button
-                aria-label="Toggle Satellite"
+                aria-label={t('toggleSatellite', 'Toggle Satellite')}
                 onClick={() => setIsSatellite(!isSatellite)}
                 className={`w-10 h-10 rounded-2xl shadow-md flex items-center justify-center active:scale-95 transition-all cursor-pointer border border-outline-variant/20 ${
                   isSatellite
                     ? 'bg-primary text-on-primary'
                     : 'bg-surface-container-lowest text-primary hover:bg-surface-container'
                 }`}
-                title="Toggle Satellite Imagery"
+                title={t('toggleSatelliteImagery', 'Toggle Satellite Imagery')}
               >
                 <span className="material-symbols-outlined text-[20px]">layers</span>
               </button>
@@ -426,14 +426,14 @@ export const SearchScreen: React.FC = () => {
                 <button
                   onClick={() => mapRef.current?.zoomIn()}
                   className="w-10 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant/15"
-                  title="Zoom In"
+                  title={t('zoomIn', 'Zoom In')}
                 >
                   <span className="material-symbols-outlined text-[18px]">add</span>
                 </button>
                 <button
                   onClick={() => mapRef.current?.zoomOut()}
                   className="w-10 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
-                  title="Zoom Out"
+                  title={t('zoomOut', 'Zoom Out')}
                 >
                   <span className="material-symbols-outlined text-[18px]">remove</span>
                 </button>
@@ -518,7 +518,7 @@ export const SearchScreen: React.FC = () => {
                                 setSelectedPinId(null);
                               }}
                               className="w-6 h-6 rounded-full flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container cursor-pointer shrink-0 -mr-1"
-                              title="Close preview"
+                              title={t('closePreview', 'Close preview')}
                             >
                               <span className="material-symbols-outlined text-[15px]">close</span>
                             </button>
@@ -566,7 +566,7 @@ export const SearchScreen: React.FC = () => {
                             handlePrevPin();
                           }}
                           className="px-2 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold flex items-center gap-0.5 cursor-pointer text-[11px]"
-                          title="Previous Property"
+                          title={t('previousProperty', 'Previous Property')}
                         >
                           <span className="material-symbols-outlined text-[14px]">chevron_left</span>
                           <span>{t('back', 'Prev')}</span>
@@ -578,7 +578,7 @@ export const SearchScreen: React.FC = () => {
                             handleNextPin();
                           }}
                           className="px-2 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold flex items-center gap-0.5 cursor-pointer text-[11px]"
-                          title="Next Property"
+                          title={t('nextProperty', 'Next Property')}
                         >
                           <span>{t('seeAll', 'Next')}</span>
                           <span className="material-symbols-outlined text-[14px]">chevron_right</span>
@@ -683,7 +683,7 @@ export const SearchScreen: React.FC = () => {
                           toggleFavorite(item.id);
                         }}
                         className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 backdrop-blur-xs text-white flex items-center justify-center hover:bg-black/60 transition-colors cursor-pointer"
-                        title="Save to favorites"
+                        title={t('saveToFavorites', 'Save to favorites')}
                       >
                         <span
                           className={`material-symbols-outlined text-[18px] ${
@@ -775,7 +775,7 @@ export const SearchScreen: React.FC = () => {
                               <span className="text-[10px] text-outline">
                                 {item.brokerRating > 0 && `★ ${item.brokerRating}`}
                                 {item.brokerDeals > 0 &&
-                                  ` (${item.brokerDeals} deals)`}
+                                  ` (${item.brokerDeals} ${t('deals', 'deals')})`}
                               </span>
                             )}
                           </div>
@@ -789,7 +789,7 @@ export const SearchScreen: React.FC = () => {
                               openChatWithBroker(item.brokerId, item.id);
                             }}
                             className="px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
-                            title="Chat with Broker"
+                            title={t('chatWithBroker', 'Chat with Broker')}
                           >
                             <span className="material-symbols-outlined text-[15px]">chat</span>
                             <span className="hidden xs:inline">{t('chatBroker', 'Chat')}</span>
@@ -1033,7 +1033,7 @@ export const SearchScreen: React.FC = () => {
                     <span className="text-sm font-extrabold text-primary">
                       {Number.isFinite(searchFilter.maxPrice)
                         ? `Up to $${searchFilter.maxPrice.toLocaleString()} USD`
-                        : 'Any price'}
+                        : t('anyPrice', 'Any price')}
                     </span>
                   </div>
                   <input

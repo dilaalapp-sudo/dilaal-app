@@ -206,31 +206,31 @@ export const ChatScreen: React.FC = () => {
     setSelectedListingId('');
   };
 
-  if (!broker) {
-    if (myBrokerId) {
-      return <BrokerInbox />;
-    }
-    if (authUserId) {
-      return <BuyerInbox />;
-    }
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[65vh] p-6 text-center">
-        <div className="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4 shadow-sm">
-          <span className="material-symbols-outlined text-3xl">forum</span>
+    if (!broker) {
+      if (myBrokerId) {
+        return <BrokerInbox />;
+      }
+      if (authUserId) {
+        return <BuyerInbox />;
+      }
+      return (
+        <div className="flex flex-col items-center justify-center min-h-[65vh] p-6 text-center">
+          <div className="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4 shadow-sm">
+            <span className="material-symbols-outlined text-3xl">forum</span>
+          </div>
+          <h3 className="text-base font-bold text-on-surface">{t('noActiveConversations', 'No Active Conversations')}</h3>
+          <p className="text-xs text-on-surface-variant max-w-sm mt-1.5 mb-6 leading-relaxed">
+            {t('noActiveConversationsDesc', 'Open a listing and contact its broker to negotiate terms, schedule inspections, and track your deal.')}
+          </p>
+          <button
+            onClick={() => setCurrentScreen('home')}
+            className="px-5 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-2xl shadow-sm hover:bg-primary-container transition-colors cursor-pointer"
+          >
+            {t('browseListings', 'Browse Listings')}
+          </button>
         </div>
-        <h3 className="text-base font-bold text-on-surface">No Active Conversations</h3>
-        <p className="text-xs text-on-surface-variant max-w-sm mt-1.5 mb-6 leading-relaxed">
-          Open a listing and contact its broker to negotiate terms, schedule inspections, and track your deal.
-        </p>
-        <button
-          onClick={() => setCurrentScreen('home')}
-          className="px-5 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-2xl shadow-sm hover:bg-primary-container transition-colors cursor-pointer"
-        >
-          Browse Listings
-        </button>
-      </div>
-    );
-  }
+      );
+    }
 
   return (
     <div className="flex flex-col w-full bg-surface font-sans text-on-surface">
@@ -245,7 +245,7 @@ export const ChatScreen: React.FC = () => {
                 onClick={handleBackToChats}
                 className="w-9 h-9 -ml-1 rounded-2xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all cursor-pointer shrink-0"
                 title={t('backToChats', 'Back to chats')}
-                aria-label="Back to chats"
+                aria-label={t('backToChats', 'Back to chats')}
               >
                 <span className="material-symbols-outlined text-[22px]">arrow_back</span>
               </button>
@@ -419,7 +419,7 @@ export const ChatScreen: React.FC = () => {
 
           {/* Message List or Zero State */}
           {chatMessages.length === 0 && chatLoading ? (
-            <div className="flex flex-col gap-3 py-2" aria-label="Loading messages">
+            <div className="flex flex-col gap-3 py-2" aria-label={t('loadingOlderMessages', 'Loading earlier messages...')}>
               {[
                 { self: false, w: 'w-44' },
                 { self: true, w: 'w-52' },
@@ -437,9 +437,9 @@ export const ChatScreen: React.FC = () => {
               <div className="w-14 h-14 rounded-2xl bg-primary-container/20 text-primary flex items-center justify-center mb-3">
                 <span className="material-symbols-outlined text-3xl">chat</span>
               </div>
-              <h4 className="text-sm font-bold text-on-surface">Direct Inquiry with {broker.name}</h4>
+              <h4 className="text-sm font-bold text-on-surface">{t('directInquiryWith', 'Direct Inquiry with')} {broker.name}</h4>
               <p className="text-xs text-on-surface-variant max-w-sm mt-1 leading-relaxed">
-                Send a message to schedule an inspection, ask for registry documents, or propose purchase terms.
+                {t('sendMessageToSchedule', 'Send a message to schedule an inspection, ask for registry documents, or propose purchase terms.')}
               </p>
             </div>
           ) : (
@@ -486,7 +486,7 @@ export const ChatScreen: React.FC = () => {
                         {/* Top Gradient Banner */}
                         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-600 via-amber-500 to-emerald-600" />
 
-                        {/* Offer Header */}
+                         {/* Offer Header */}
                         <div className="flex items-start justify-between gap-2 pt-1">
                           <div className="flex items-center gap-2.5">
                             <div className="w-10 h-10 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-xs">
@@ -499,10 +499,10 @@ export const ChatScreen: React.FC = () => {
                             </div>
                             <div className="flex flex-col">
                               <span className="text-xs sm:text-sm font-bold text-on-surface">
-                                Purchase Offer
+                                {t('purchaseOffer', 'Purchase Offer')}
                               </span>
                               <span className="text-[11px] text-secondary font-bold">
-                                Escrow Offer
+                                {t('escrowOffer', 'Escrow Offer')}
                               </span>
                             </div>
                           </div>
@@ -527,10 +527,10 @@ export const ChatScreen: React.FC = () => {
                             />
                             <span>
                               {msg.offer.status === 'accepted'
-                                ? 'Aqbalay • Accepted'
+                                ? t('offerAccepted', 'Accepted')
                                 : msg.offer.status === 'declined'
-                                ? 'Declined'
-                                : 'Active • Dalab Furan'}
+                                ? t('offerDeclined', 'Declined')
+                                : t('offerActive', 'Active')}
                             </span>
                           </span>
                         </div>
@@ -538,7 +538,7 @@ export const ChatScreen: React.FC = () => {
                         {/* Price & Spec Highlight */}
                         <div className="bg-surface-container-low rounded-2xl p-3 flex flex-col gap-2 border border-outline-variant/15">
                           <div className="flex justify-between items-center text-xs">
-                            <span className="text-on-surface-variant font-medium">Asset Subject:</span>
+                            <span className="text-on-surface-variant font-medium">{t('assetSubject', 'Asset Subject:')}</span>
                             <span className="text-on-surface font-bold truncate max-w-[200px]">
                               {msg.offer.assetSubject}
                             </span>
@@ -547,7 +547,7 @@ export const ChatScreen: React.FC = () => {
                           <div className="flex justify-between items-baseline pt-1 border-t border-outline-variant/10">
                             <div>
                               <span className="text-[10px] text-outline uppercase font-bold tracking-wider">
-                                Proposed Price
+                                {t('proposedPrice', 'Proposed Price')}
                               </span>
                               <div className="flex items-baseline gap-2">
                                 <span className="text-lg sm:text-xl font-extrabold text-primary">
@@ -559,7 +559,7 @@ export const ChatScreen: React.FC = () => {
                               </div>
                             </div>
                             <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
-                              -{msg.offer.discountPercent}% Discount
+                              {t('discountPercent', '-{discount}% Discount').replace('{discount}', String(msg.offer.discountPercent))}
                             </span>
                           </div>
                         </div>
@@ -571,7 +571,7 @@ export const ChatScreen: React.FC = () => {
                               account_balance_wallet
                             </span>
                             <p className="text-[11px] leading-relaxed">
-                              <strong className="font-bold">Escrow Terms:</strong> {msg.offer.escrowTerms}
+                              <strong className="font-bold">{t('escrowTermsLabel', 'Escrow Terms:')}</strong> {msg.offer.escrowTerms}
                             </p>
                           </div>
                           <div className="flex items-start gap-2 text-on-surface">
@@ -579,7 +579,7 @@ export const ChatScreen: React.FC = () => {
                               verified
                             </span>
                             <p className="text-[11px] leading-relaxed">
-                              <strong className="font-bold">Title Reference:</strong> {msg.offer.titleGuarantee}
+                              <strong className="font-bold">{t('titleReferenceLabel', 'Title Reference:')}</strong> {msg.offer.titleGuarantee}
                             </p>
                           </div>
                         </div>
@@ -590,7 +590,7 @@ export const ChatScreen: React.FC = () => {
                             <span className="material-symbols-outlined text-[15px] text-secondary">
                               hourglass_top
                             </span>
-                            <span>Validity Period:</span>
+                            <span>{t('validityPeriod', 'Validity Period:')}</span>
                           </div>
                           <span className="text-secondary font-bold">{msg.offer.expiryTime}</span>
                         </div>
@@ -614,8 +614,8 @@ export const ChatScreen: React.FC = () => {
                             </span>
                             <span>
                               {msg.offer?.status === 'accepted'
-                                ? 'Offer Accepted • Open Escrow Tracker →'
-                                : 'Accept Offer & Lock Escrow (Aqbal Dalabka)'}
+                                ? t('offerAcceptedOpenTracker', 'Offer Accepted • Open Escrow Tracker →')
+                                : t('acceptOfferLockEscrow', 'Accept Offer & Lock Escrow')}
                             </span>
                           </button>
 
@@ -633,7 +633,7 @@ export const ChatScreen: React.FC = () => {
                                 className="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-outline-variant/20"
                               >
                                 <span className="material-symbols-outlined text-[16px]">edit_note</span>
-                                <span>Counter Offer</span>
+                                <span>{t('counterOfferBtn', 'Counter Offer')}</span>
                               </button>
                               <button
                                 type="button"
@@ -641,7 +641,7 @@ export const ChatScreen: React.FC = () => {
                                 className="py-2.5 px-3 rounded-xl bg-surface-container-low hover:bg-red-100 hover:text-red-700 text-on-surface-variant text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-outline-variant/20"
                               >
                                 <span className="material-symbols-outlined text-[16px]">close</span>
-                                <span>Decline</span>
+                                <span>{t('declineBtn', 'Decline')}</span>
                               </button>
                             </div>
                           )}
@@ -761,7 +761,7 @@ export const ChatScreen: React.FC = () => {
                       ))}
                     </div>
                     <div className="flex items-center justify-between px-1 text-[10px] text-on-surface-variant font-medium">
-                      <span>{msg.attachments.length} {msg.attachments.length === 1 ? 'attachment' : 'attachments'}</span>
+                      <span>{msg.attachments.length} {msg.attachments.length === 1 ? t('attachmentSingle', 'attachment') : t('attachmentPlural', 'attachments')}</span>
                       <span className="flex items-center gap-1 text-primary font-bold">
                         {msg.timestamp}
                         <span className="material-symbols-outlined text-[14px]">done_all</span>
@@ -946,7 +946,7 @@ export const ChatScreen: React.FC = () => {
                 className="w-full max-w-sm bg-surface-container-lowest rounded-3xl p-5 shadow-2xl border border-outline-variant/30 flex flex-col gap-3.5"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
-                  <h3 className="text-sm font-bold text-on-surface">Propose Counter Offer</h3>
+                  <h3 className="text-sm font-bold text-on-surface">{t('proposeCounterOffer', 'Propose Counter Offer')}</h3>
                   <button
                     onClick={() => setIsCounterModalOpen(false)}
                     className="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-on-surface cursor-pointer"
@@ -957,7 +957,7 @@ export const ChatScreen: React.FC = () => {
 
                 <form onSubmit={handleSendCounter} className="flex flex-col gap-3">
                   <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-on-surface">Counter Price (USD)</label>
+                    <label className="text-xs font-bold text-on-surface">{t('counterPriceLabel', 'Counter Price (USD)')}</label>
                     <input
                       type="number"
                       min="1"
@@ -968,7 +968,7 @@ export const ChatScreen: React.FC = () => {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-on-surface">Amended Closing Terms</label>
+                    <label className="text-xs font-bold text-on-surface">{t('amendedClosingTerms', 'Amended Closing Terms')}</label>
                     <textarea
                       rows={2}
                       value={counterNote}
@@ -986,7 +986,7 @@ export const ChatScreen: React.FC = () => {
                         : 'bg-surface-container-highest text-outline cursor-not-allowed'
                     }`}
                   >
-                    Submit Counter Offer to Broker
+                    {t('submitCounterOfferToBroker', 'Submit Counter Offer to Broker')}
                   </button>
                 </form>
               </motion.div>

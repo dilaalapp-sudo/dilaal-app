@@ -35,14 +35,14 @@ export const BuyerInbox: React.FC = () => {
           <div>
             <h1 className="text-base font-extrabold text-on-surface">{t('yourChats', 'Your Chats')}</h1>
             <p className="text-xs text-on-surface-variant mt-0.5">
-              Conversations with brokers
+              {t('conversationsWithBrokers', 'Conversations with brokers')}
             </p>
           </div>
           <button
             type="button"
             onClick={() => void load(true)}
             className="w-9 h-9 rounded-2xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high cursor-pointer"
-            title="Refresh"
+            title={t('refresh', 'Refresh')}
           >
             <span className="material-symbols-outlined text-[19px]">refresh</span>
           </button>
@@ -62,15 +62,15 @@ export const BuyerInbox: React.FC = () => {
             <div className="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4">
               <span className="material-symbols-outlined text-3xl">forum</span>
             </div>
-            <h3 className="text-sm font-bold text-on-surface">No chats yet</h3>
+            <h3 className="text-sm font-bold text-on-surface">{t('noChatsYet', 'No chats yet')}</h3>
             <p className="text-xs text-on-surface-variant max-w-xs mt-1.5 leading-relaxed">
-              Contact a broker from a listing or the Dilaalo Directory and your conversation will appear here.
+              {t('noChatsDesc', 'Contact a broker from a listing or the Dilaalo Directory and your conversation will appear here.')}
             </p>
             <button
               onClick={() => setCurrentScreen('home')}
               className="mt-5 px-5 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-2xl shadow-sm hover:bg-primary-container transition-colors cursor-pointer"
             >
-              Browse Listings
+              {t('browseListings', 'Browse Listings')}
             </button>
           </div>
         ) : (

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import L from 'leaflet';
 import { PropertyListing } from '../types';
+import { useApp } from '../context/AppContext';
 
 interface RealMapViewProps {
   listings: PropertyListing[];
@@ -47,6 +48,7 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
   selectedCountryCode = 'all',
   onOpenListingDetails,
 }) => {
+  const { t } = useApp();
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
@@ -247,11 +249,11 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
     if (selectedCity && selectedCity !== 'all' && CITY_COORDINATES[selectedCity.toLowerCase()]) {
       const coord = CITY_COORDINATES[selectedCity.toLowerCase()];
       map.flyTo([coord.lat, coord.lng], coord.zoom, { duration: 1.2 });
-      showToast(`Viewing real map of ${coord.label}`);
+      showToast(`${t('viewingMapOf', 'Viewing real map of')} ${coord.label}`);
     } else if (selectedCountryCode && selectedCountryCode !== 'all' && COUNTRY_COORDINATES[selectedCountryCode]) {
       const coord = COUNTRY_COORDINATES[selectedCountryCode];
       map.flyTo([coord.lat, coord.lng], coord.zoom, { duration: 1.2 });
-      showToast(`Viewing real map of ${selectedCountryCode} jurisdiction`);
+      showToast(`${t('viewingMapOf', 'Viewing real map of')} ${selectedCountryCode} ${t('jurisdiction', 'jurisdiction')}`);
     }
   }, [selectedCity, selectedCountryCode]);
 
@@ -278,13 +280,13 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
       !(active.lat === 0 && active.lng === 0)
     ) {
       map.flyTo([active.lat, active.lng], 15, { duration: 0.9 });
-      showToast(`Focused on ${active.location.split(',')[0]}`);
+      showToast(`${t('focusedOn', 'Focused on')} ${active.location.split(',')[0]}`);
       return;
     }
 
     // Otherwise center on the currently selected region
     map.flyTo([initialCoord.lat, initialCoord.lng], initialCoord.zoom, { duration: 1 });
-    showToast(`Centered on ${initialCoord.label}`);
+    showToast(`${t('centeredOn', 'Centered on')} ${initialCoord.label}`);
   };
 
   return (
@@ -310,10 +312,10 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
         {/* Recenter Button */}
         <button
           type="button"
-          aria-label="Recenter Map"
+          aria-label={t('recenterMap', 'Recenter Map')}
           onClick={handleRecenter}
           className="w-10 h-10 rounded-2xl bg-surface-container-lowest text-on-surface shadow-md flex items-center justify-center hover:bg-surface-container active:scale-95 transition-all cursor-pointer border border-outline-variant/25"
-          title="Recenter Map"
+          title={t('recenterMap', 'Recenter Map')}
         >
           <span className="material-symbols-outlined text-[20px] text-primary">
             my_location
@@ -323,17 +325,17 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
         {/* Satellite Imagery Toggle Button */}
         <button
           type="button"
-          aria-label="Toggle Satellite Imagery"
+          aria-label={t('toggleSatelliteImagery', 'Toggle Satellite Imagery')}
           onClick={() => {
             setIsSatellite(!isSatellite);
-            showToast(!isSatellite ? 'Satellite Aerial View Active' : 'Street Cartography Active');
+            showToast(!isSatellite ? t('satelliteViewActive', 'Satellite Aerial View Active') : t('streetViewActive', 'Street Cartography Active'));
           }}
           className={`w-10 h-10 rounded-2xl shadow-md flex items-center justify-center active:scale-95 transition-all cursor-pointer border border-outline-variant/25 ${
             isSatellite
               ? 'bg-[#003527] text-white ring-2 ring-[#003527]/30'
               : 'bg-surface-container-lowest text-primary hover:bg-surface-container'
           }`}
-          title={isSatellite ? 'Switch to Street Map' : 'Switch to Real Satellite Imagery'}
+          title={isSatellite ? t('switchToStreetMap', 'Switch to Street Map') : t('switchToSatellite', 'Switch to Real Satellite Imagery')}
         >
           <span className="material-symbols-outlined text-[20px]">layers</span>
         </button>
@@ -344,7 +346,7 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
             type="button"
             onClick={handleZoomIn}
             className="w-10 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant/15 active:bg-surface-container-high"
-            title="Zoom In"
+            title={t('zoomIn', 'Zoom In')}
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
           </button>
@@ -352,7 +354,7 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
             type="button"
             onClick={handleZoomOut}
             className="w-10 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors cursor-pointer active:bg-surface-container-high"
-            title="Zoom Out"
+            title={t('zoomOut', 'Zoom Out')}
           >
             <span className="material-symbols-outlined text-[18px]">remove</span>
           </button>

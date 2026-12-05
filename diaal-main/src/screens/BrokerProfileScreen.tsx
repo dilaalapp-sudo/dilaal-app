@@ -103,15 +103,15 @@ export const BrokerProfileScreen: React.FC = () => {
         <div className="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4 shadow-sm">
           <span className="material-symbols-outlined text-3xl">badge</span>
         </div>
-        <h3 className="text-base font-bold text-on-surface">No Broker Selected</h3>
+        <h3 className="text-base font-bold text-on-surface">{t('noBrokerSelected', 'No Broker Selected')}</h3>
         <p className="text-xs text-on-surface-variant max-w-sm mt-1.5 mb-6 leading-relaxed">
-          Registered brokers will appear here once their profiles are added.
+          {t('noBrokerSelectedDesc', 'Registered brokers will appear here once their profiles are added.')}
         </p>
         <button
           onClick={() => setCurrentScreen('home')}
           className="px-5 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-2xl shadow-sm hover:bg-primary-container transition-colors cursor-pointer"
         >
-          Return to Marketplace
+          {t('returnToMarketplace', 'Return to Marketplace')}
         </button>
       </div>
     );
@@ -193,7 +193,7 @@ export const BrokerProfileScreen: React.FC = () => {
                 </div>
                 <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold text-xs">
                   <span className="material-symbols-outlined text-[14px]">shield</span>
-                  <span>Xaqiijiyey</span>
+                  <span>{t('verifiedTag', 'Verified')}</span>
                 </div>
               </div>
             )}
@@ -230,7 +230,7 @@ export const BrokerProfileScreen: React.FC = () => {
             {/* Metric 1: Trust Score */}
             <div className="p-3 rounded-xl bg-surface-container-low flex flex-col justify-between border border-outline-variant/15">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase text-on-surface-variant">Trust Score</span>
+                <span className="text-[11px] font-bold uppercase text-on-surface-variant">{t('trustScore', 'Trust Score')}</span>
                 <span
                   className="material-symbols-outlined text-[18px] text-secondary"
                   style={{ fontVariationSettings: "'FILL' 1" }}
@@ -249,19 +249,19 @@ export const BrokerProfileScreen: React.FC = () => {
             {/* Metric 2: Closed Deals */}
             <div className="p-3 rounded-xl bg-surface-container-low flex flex-col justify-between border border-outline-variant/15">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase text-on-surface-variant">Closed Deals</span>
+                <span className="text-[11px] font-bold uppercase text-on-surface-variant">{t('closedDeals', 'Closed Deals')}</span>
                 <span className="material-symbols-outlined text-[18px] text-primary">handshake</span>
               </div>
               <div className="mt-2 flex items-baseline gap-1">
                 <span className="text-xl font-bold text-on-surface">{broker.deals}</span>
-                <span className="text-xs text-on-surface-variant font-medium">Escrows</span>
+                <span className="text-xs text-on-surface-variant font-medium">{t('escrows', 'Escrows')}</span>
               </div>
             </div>
 
             {/* Metric 3: Rating */}
             <div className="p-3 rounded-xl bg-surface-container-low flex flex-col justify-between border border-outline-variant/15">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase text-on-surface-variant">Rating</span>
+                <span className="text-[11px] font-bold uppercase text-on-surface-variant">{t('rating', 'Rating')}</span>
                 <span
                   className="material-symbols-outlined text-[18px] text-secondary"
                   style={{ fontVariationSettings: "'FILL' 1" }}
@@ -271,14 +271,14 @@ export const BrokerProfileScreen: React.FC = () => {
               </div>
               <div className="mt-2 flex items-baseline gap-1">
                 <span className="text-xl font-bold text-on-surface">{broker.rating}</span>
-                <span className="text-xs text-on-surface-variant">({broker.reviewsCount} reviews)</span>
+                <span className="text-xs text-on-surface-variant">({broker.reviewsCount} {t('reviewsLabel', 'reviews')})</span>
               </div>
             </div>
 
             {/* Metric 4: Avg Response */}
             <div className="p-3 rounded-xl bg-surface-container-low flex flex-col justify-between border border-outline-variant/15">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase text-on-surface-variant">Avg Response</span>
+                <span className="text-[11px] font-bold uppercase text-on-surface-variant">{t('avgResponse', 'Avg Response')}</span>
                 <span className="material-symbols-outlined text-[18px] text-primary">bolt</span>
               </div>
               <div className="mt-2 flex items-baseline gap-1">
@@ -298,7 +298,7 @@ export const BrokerProfileScreen: React.FC = () => {
               <div className="p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 shadow-sm flex flex-col gap-2">
                 <div className="flex items-center gap-1.5 text-on-surface-variant">
                   <span className="material-symbols-outlined text-[18px]">translate</span>
-                  <span className="text-xs font-bold uppercase tracking-wide">Supported Languages</span>
+                  <span className="text-xs font-bold uppercase tracking-wide">{t('supportedLanguages', 'Supported Languages')}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {broker.languages.map((lang, idx) => (
@@ -317,7 +317,7 @@ export const BrokerProfileScreen: React.FC = () => {
               <div className="p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 shadow-sm flex flex-col gap-2">
                 <div className="flex items-center gap-1.5 text-on-surface-variant">
                   <span className="material-symbols-outlined text-[18px]">travel_explore</span>
-                  <span className="text-xs font-bold uppercase tracking-wide">Regional & Diaspora Reach</span>
+                  <span className="text-xs font-bold uppercase tracking-wide">{t('regionalDiasporaReach', 'Regional & Diaspora Reach')}</span>
                 </div>
                 <div className="flex items-start gap-2 text-on-surface">
                   <span className="material-symbols-outlined text-primary text-[18px] mt-0.5">location_on</span>
@@ -339,14 +339,14 @@ export const BrokerProfileScreen: React.FC = () => {
             className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 shadow-md hover:bg-surface-tint active:scale-[0.99] transition-all cursor-pointer font-bold text-xs"
           >
             <span className="material-symbols-outlined text-[20px]">chat</span>
-            <span>Contact Dilaal (La Xiriir)</span>
+            <span>{t('contactDilaal', 'Contact Dilaal (La Xiriir)')}</span>
           </button>
           <button
             onClick={() => setIsEscrowModalOpen(true)}
             className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors cursor-pointer font-bold text-xs"
           >
             <span className="material-symbols-outlined text-[20px] text-secondary">verified_user</span>
-            <span>Request Escrow Deal</span>
+            <span>{t('requestEscrowDeal', 'Request Escrow Deal')}</span>
           </button>
         </div>
 
@@ -361,7 +361,7 @@ export const BrokerProfileScreen: React.FC = () => {
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              Active Listings ({brokerListings.length})
+              {t('activeListingsTab', 'Active Listings')} ({brokerListings.length})
             </button>
             <button
               onClick={() => setActiveTab('reviews')}
@@ -371,7 +371,7 @@ export const BrokerProfileScreen: React.FC = () => {
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              Client Reviews ({broker.reviewsCount})
+              {t('clientReviewsTab', 'Client Reviews')} ({broker.reviewsCount})
             </button>
             <button
               onClick={() => setActiveTab('credentials')}
@@ -381,7 +381,7 @@ export const BrokerProfileScreen: React.FC = () => {
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              Credentials
+{t('credentialsTab', 'Credentials')}
             </button>
           </div>
         </div>
@@ -419,7 +419,7 @@ export const BrokerProfileScreen: React.FC = () => {
                       )}
                       {(item.isVerified || item.verificationStatus === 'approved') && (
                         <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-primary/90 text-surface text-[10px] font-bold flex items-center gap-0.5">
-                          <span className="material-symbols-outlined text-[12px]">verified</span> Verified
+                          <span className="material-symbols-outlined text-[12px]">verified</span> {t('verifiedBadge', 'Verified')}
                         </span>
                       )}
                       <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface text-[10px] font-semibold">
@@ -595,7 +595,7 @@ export const BrokerProfileScreen: React.FC = () => {
 
               <form onSubmit={handleAddReview} className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
-                  <label className="text-xs font-bold text-on-surface">Your Rating</label>
+                  <label className="text-xs font-bold text-on-surface">{t('yourRating', 'Your Rating')}</label>
                   <div className="flex items-center gap-1 text-secondary">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -618,12 +618,12 @@ export const BrokerProfileScreen: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-xs font-bold text-on-surface">Your Experience</label>
+                  <label className="text-xs font-bold text-on-surface">{t('yourExperience', 'Your Experience')}</label>
                   <textarea
                     rows={3}
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
-                    placeholder="Describe transaction speed, deed registration clarity, notary experience..."
+                    placeholder={t('reviewPlaceholder', 'Describe transaction speed, deed registration clarity, notary experience...')}
                     className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-xs outline-none focus:bg-surface-bright"
                   />
                 </div>
@@ -651,7 +651,7 @@ export const BrokerProfileScreen: React.FC = () => {
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-surface-container-lowest max-w-sm w-full rounded-3xl p-5 shadow-2xl border border-outline-variant/30 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-on-surface">Initiate Escrow Representation</h3>
+                <h3 className="text-sm font-bold text-on-surface">{t('initiateEscrow', 'Initiate Escrow Representation')}</h3>
                 <button
                   onClick={() => setIsEscrowModalOpen(false)}
                   className="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-outline cursor-pointer"
@@ -660,8 +660,7 @@ export const BrokerProfileScreen: React.FC = () => {
                 </button>
               </div>
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                Start a direct conversation with <strong>{broker.name}</strong> about escrow representation
-                and title inspection.
+                {t('escrowIntroPrefix', 'Start a direct conversation with')} <strong>{broker.name}</strong> {t('escrowIntroSuffix', 'about escrow representation and title inspection.')}
               </p>
               <button
                 onClick={() => {
@@ -670,7 +669,7 @@ export const BrokerProfileScreen: React.FC = () => {
                 }}
                 className="w-full py-3 bg-primary-container text-on-primary text-xs font-bold rounded-xl cursor-pointer hover:bg-tertiary-container transition-colors"
               >
-                Start Direct Negotiation
+                {t('startDirectNegotiation', 'Start Direct Negotiation')}
               </button>
             </div>
           </div>

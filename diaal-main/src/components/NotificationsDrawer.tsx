@@ -10,7 +10,6 @@ export const NotificationsDrawer: React.FC = () => {
     setCurrentScreen,
     setActiveTab,
     t,
-    language,
   } = useApp();
 
   if (!isNotificationsOpen) return null;
@@ -31,7 +30,7 @@ export const NotificationsDrawer: React.FC = () => {
               <span className="material-symbols-outlined text-primary text-[22px]">notifications</span>
               <div>
                 <h3 className="text-sm font-bold text-on-surface">{t('notifications', 'Notifications')}</h3>
-                <span className="text-[10px] text-outline">Marketplace Updates</span>
+                <span className="text-[10px] text-outline">{t('marketplaceUpdates', 'Marketplace Updates')}</span>
               </div>
             </div>
             <button
@@ -47,13 +46,13 @@ export const NotificationsDrawer: React.FC = () => {
             <div className="px-4 py-2 bg-surface-container-low flex items-center justify-between">
               <span className="text-[11px] text-on-surface-variant font-semibold">
                 {notifications.filter((n) => n.unread).length}{' '}
-                {language === 'so' ? 'Cusbooneysiin' : language === 'ar' ? 'تحديثات جديدة' : 'Unread Updates'}
+                {t('unreadUpdates', 'Unread Updates')}
               </span>
               <button
                 onClick={markNotificationsAsRead}
                 className="text-[11px] text-primary font-bold hover:underline cursor-pointer"
               >
-                {language === 'so' ? 'Dhammaan akhri' : language === 'ar' ? 'تحديد الكل كمقروء' : 'Mark all as read'}
+                {t('markAllRead', 'Mark all as read')}
               </button>
             </div>
           )}

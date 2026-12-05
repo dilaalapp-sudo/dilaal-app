@@ -39,7 +39,7 @@ export const SupportSafetyScreen: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="material-symbols-outlined text-emerald-400">shield_with_heart</span>
-              <h1 className="text-xl font-bold">Safety, Dispute & Support Center</h1>
+              <h1 className="text-xl font-bold">{t('supportSafetyCenterTitle', 'Safety, Dispute & Support Center')}</h1>
             </div>
             <p className="text-xs text-slate-400 max-w-xl">
               {t(
@@ -53,7 +53,7 @@ export const SupportSafetyScreen: React.FC = () => {
             className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm cursor-pointer"
           >
             <span className="material-symbols-outlined text-base">add</span>
-            <span>Open Support Case</span>
+            <span>{t('openSupportCase', 'Open Support Case')}</span>
           </button>
         </div>
       </div>
@@ -69,15 +69,15 @@ export const SupportSafetyScreen: React.FC = () => {
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
               <li className="flex items-start gap-2">
                 <span className="text-emerald-600 font-bold">•</span>
-                <span><strong>Never send un-escrowed funds:</strong> Avoid direct peer transfers to personal mobile wallets without contract execution.</span>
+                <span><strong>{t('safetyGuideline1Title', 'Never send un-escrowed funds:')}</strong> {t('safetyGuideline1Desc', 'Avoid direct peer transfers to personal mobile wallets without contract execution.')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-emerald-600 font-bold">•</span>
-                <span><strong>Check physical boundary beacons:</strong> Always verify stone beacons against the cadastral survey map.</span>
+                <span><strong>{t('safetyGuideline2Title', 'Check physical boundary beacons:')}</strong> {t('safetyGuideline2Desc', 'Always verify stone beacons against the cadastral survey map.')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-emerald-600 font-bold">•</span>
-                <span><strong>Independent legal counsel:</strong> Engage an independent advocate or notary public to audit registry folios.</span>
+                <span><strong>{t('safetyGuideline3Title', 'Independent legal counsel:')}</strong> {t('safetyGuideline3Desc', 'Engage an independent advocate or notary public to audit registry folios.')}</span>
               </li>
             </ul>
           </div>
@@ -85,7 +85,7 @@ export const SupportSafetyScreen: React.FC = () => {
           {/* Active Cases List */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
-              Your Support Inquiries ({supportTickets.length})
+              {t('yourSupportInquiries', 'Your Support Inquiries')} ({supportTickets.length})
             </h3>
             <div className="space-y-2">
               {supportTickets.length === 0 ? (
@@ -167,107 +167,107 @@ export const SupportSafetyScreen: React.FC = () => {
                 ))}
               </div>
 
-              {/* Reply Box */}
-              <form onSubmit={handleSendReply} className="p-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
-                <input
-                  type="text"
-                  placeholder="Provide additional details or inquiries..."
-                  value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
-                  className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl cursor-pointer"
-                >
-                  Reply
-                </button>
-              </form>
+               {/* Reply Box */}
+               <form onSubmit={handleSendReply} className="p-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+                 <input
+                   type="text"
+                   placeholder={t('supportReplyPlaceholder', 'Provide additional details or inquiries...')}
+                   value={replyText}
+                   onChange={(e) => setReplyText(e.target.value)}
+                   className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                 />
+                 <button
+                   type="submit"
+                   className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl cursor-pointer"
+                 >
+                   {t('replyButton', 'Reply')}
+                 </button>
+               </form>
             </div>
-          ) : (
-            <div className="h-[520px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center p-6 text-center">
-              <span className="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-600 mb-2">inbox</span>
-              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">No Support Case Selected</p>
-              <p className="text-xs text-slate-500 mt-1">Select an existing inquiry or open a new support ticket.</p>
-            </div>
-          )}
+           ) : (
+             <div className="h-[520px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+               <span className="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-600 mb-2">inbox</span>
+               <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">{t('noSupportCaseSelected', 'No Support Case Selected')}</p>
+               <p className="text-xs text-slate-500 mt-1">{t('selectInquiryOrOpenNew', 'Select an existing inquiry or open a new support ticket.')}</p>
+             </div>
+           )}
         </div>
       </div>
 
       {/* New Ticket Modal */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Submit Support Ticket</h3>
-              <button
-                onClick={() => setShowNewModal(false)}
-                className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-sm">close</span>
-              </button>
-            </div>
-            <form onSubmit={handleCreateTicket} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Topic Category
-                </label>
+             <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in zoom-in-95">
+               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-3">
+                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('submitSupportTicket', 'Submit Support Ticket')}</h3>
+                 <button
+                   onClick={() => setShowNewModal(false)}
+                   className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 cursor-pointer"
+                 >
+                   <span className="material-symbols-outlined text-sm">close</span>
+                 </button>
+               </div>
+               <form onSubmit={handleCreateTicket} className="space-y-3">
+                 <div>
+                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                     {t('topicCategory', 'Topic Category')}
+                   </label>
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value as any)}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none"
                 >
-                  <option value="general">General Marketplace Inquiry</option>
-                  <option value="dispute">Transaction / Deal Dispute</option>
-                  <option value="verification">Title Deed Audit Questions</option>
-                  <option value="fraud">Suspected Impersonation / Fraud</option>
-                  <option value="payments">Escrow / Payment Guidance</option>
+                  <option value="general">{t('supportCatGeneral', 'General Marketplace Inquiry')}</option>
+                  <option value="dispute">{t('supportCatDispute', 'Transaction / Deal Dispute')}</option>
+                  <option value="verification">{t('supportCatVerification', 'Title Deed Audit Questions')}</option>
+                  <option value="fraud">{t('supportCatFraud', 'Suspected Impersonation / Fraud')}</option>
+                  <option value="payments">{t('supportCatPayments', 'Escrow / Payment Guidance')}</option>
                 </select>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Subject Summary
-                </label>
-                <input
-                  type="text"
-                  placeholder={t('supportSubjectPlaceholder', 'e.g. Payment question about my escrow deposit')}
-                  value={newSubject}
-                  onChange={(e) => setNewSubject(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none"
-                  required
-                />
-              </div>
+               <div>
+                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                   {t('subjectSummary', 'Subject Summary')}
+                 </label>
+                 <input
+                   type="text"
+                   placeholder={t('supportSubjectPlaceholder', 'e.g. Payment question about my escrow deposit')}
+                   value={newSubject}
+                   onChange={(e) => setNewSubject(e.target.value)}
+                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none"
+                   required
+                 />
+               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Detailed Message
-                </label>
-                <textarea
-                  rows={4}
-                  placeholder="Explain your inquiry in detail..."
-                  value={newMessage}
-                  onChange={(e) => setNewMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none resize-none"
-                  required
-                />
-              </div>
+               <div>
+                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                   {t('detailedMessage', 'Detailed Message')}
+                 </label>
+                 <textarea
+                   rows={4}
+                   placeholder={t('messageDetailPlaceholder', 'Explain your inquiry in detail...')}
+                   value={newMessage}
+                   onChange={(e) => setNewMessage(e.target.value)}
+                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none resize-none"
+                   required
+                 />
+               </div>
 
-              <div className="flex gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowNewModal(false)}
-                  className="flex-1 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white"
-                >
-                  Submit Ticket
-                </button>
-              </div>
+               <div className="flex gap-2 pt-2">
+                 <button
+                   type="button"
+                   onClick={() => setShowNewModal(false)}
+                   className="flex-1 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                 >
+                   {t('cancelButton', 'Cancel')}
+                 </button>
+                 <button
+                   type="submit"
+                   className="flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white"
+                 >
+                   {t('submitTicketButton', 'Submit Ticket')}
+                 </button>
+               </div>
             </form>
           </div>
         </div>

@@ -103,7 +103,7 @@ export const ResetPasswordScreen: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-label={showPassword ? t('hidePassword', 'Hide password') : t('showPassword', 'Show password')}
                       className="text-outline cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[18px]">

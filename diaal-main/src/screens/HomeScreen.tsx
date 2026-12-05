@@ -199,7 +199,7 @@ export const HomeScreen: React.FC = () => {
 
                     {/* Favorite Button */}
                     <button
-                      aria-label="Favorite property"
+                      aria-label={t('favoriteProperty', 'Favorite property')}
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleFavorite(item.id);
@@ -444,7 +444,7 @@ export const HomeScreen: React.FC = () => {
                       </div>
                     )}
                     <button
-                      aria-label="Save listing"
+                      aria-label={t('saveListing', 'Save listing')}
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleFavorite(item.id);
@@ -662,7 +662,7 @@ export const HomeScreen: React.FC = () => {
                       {(b.rating > 0 || b.deals > 0) && (
                         <div className="flex items-center gap-1 text-[11px] font-bold text-secondary mt-0.5">
                           {b.rating > 0 && <span>★ {b.rating}</span>}
-                          {b.deals > 0 && <span className="text-outline font-normal">({b.deals} deals)</span>}
+                          {b.deals > 0 && <span className="text-outline font-normal">({b.deals} {t('deals', 'deals')})</span>}
                         </div>
                       )}
                     </div>

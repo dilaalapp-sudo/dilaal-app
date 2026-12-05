@@ -63,7 +63,7 @@ export const BrokerInbox: React.FC = () => {
       if (!active) return;
       setMessagesLoading(false);
       if (!msgs) {
-        setError('Could not load this conversation. Check chat access policies in Supabase.');
+        setError(t('inboxLoadConversationError', 'Could not load this conversation. Check chat access policies in Supabase.'));
         return;
       }
       seenIds.current = new Set(msgs.map((m) => m.id));
@@ -97,7 +97,7 @@ export const BrokerInbox: React.FC = () => {
     const optimistic: ChatMessage = {
       id: tempId,
       sender: 'broker',
-      senderName: currentUser.name || 'Broker',
+      senderName: currentUser.name || t('brokerFallbackName', 'Broker'),
       text: body,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
@@ -109,12 +109,12 @@ export const BrokerInbox: React.FC = () => {
       listingId: selected.listingId,
       brokerId: myBrokerId,
       sender: 'broker',
-      senderName: currentUser.name || 'Broker',
+      senderName: currentUser.name || t('brokerFallbackName', 'Broker'),
       body,
     });
     setSending(false);
     if (!sent) {
-      setError('Message was not saved. Verify your chat policies grant this broker insert access.');
+      setError(t('inboxMessageNotSaved', 'Message was not saved. Verify your chat policies grant this broker insert access.'));
       return;
     }
     const duplicate = seenIds.current.has(sent.id);
@@ -143,8 +143,8 @@ export const BrokerInbox: React.FC = () => {
         senderName: 'System',
         body:
           status === 'accepted'
-            ? `Broker accepted the offer at $${msg.offer.proposedPrice.toLocaleString()} USD.`
-            : 'Broker declined the offer.',
+            ? `${t('offerAcceptedSystemMessage', 'Broker accepted the offer at')} $${msg.offer.proposedPrice.toLocaleString()} USD.`
+            : t('offerDeclinedSystemMessage', 'Broker declined the offer.'),
       });
       void loadInbox();
     }
@@ -160,14 +160,14 @@ export const BrokerInbox: React.FC = () => {
                 {t('brokerInbox', 'Broker Inbox')}
               </h1>
               <p className="text-xs text-on-surface-variant mt-0.5">
-                Conversations with buyers
+                {t('conversationsWithBuyers', 'Conversations with buyers')}
               </p>
             </div>
             <button
               type="button"
               onClick={() => void loadInbox(true)}
               className="w-9 h-9 rounded-2xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high cursor-pointer"
-              title="Refresh"
+              title={t('refresh', 'Refresh')}
             >
               <span className="material-symbols-outlined text-[19px]">refresh</span>
             </button>
@@ -187,9 +187,9 @@ export const BrokerInbox: React.FC = () => {
               <div className="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4">
                 <span className="material-symbols-outlined text-3xl">forum</span>
               </div>
-              <h3 className="text-sm font-bold text-on-surface">No buyer messages yet</h3>
+              <h3 className="text-sm font-bold text-on-surface">{t('noBuyerMessagesYet', 'No buyer messages yet')}</h3>
               <p className="text-xs text-on-surface-variant max-w-xs mt-1.5 leading-relaxed">
-                When a buyer contacts one of your listings, the conversation will appear here.
+                {t('noBuyerMessagesDesc', 'When a buyer contacts one of your listings, the conversation will appear here.')}
               </p>
             </div>
           ) : (
@@ -244,7 +244,7 @@ export const BrokerInbox: React.FC = () => {
               type="button"
               onClick={() => setSelected(null)}
               className="w-9 h-9 rounded-2xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high cursor-pointer shrink-0"
-              title="Back to inbox"
+              title={t('backToInbox', 'Back to inbox')}
             >
               <span className="material-symbols-outlined text-[19px]">arrow_back</span>
             </button>
@@ -270,11 +270,11 @@ export const BrokerInbox: React.FC = () => {
               <span className="material-symbols-outlined animate-spin text-primary text-xl">
                 progress_activity
               </span>
-              Loading messages…
+              {t('loadingMessages', 'Loading messages…')}
             </div>
           ) : messages.length === 0 ? (
             <div className="py-10 text-center text-xs text-on-surface-variant">
-              No messages in this conversation yet.
+              {t('noConversationMessages', 'No messages in this conversation yet.')}
             </div>
           ) : (
             messages.map((msg) => {
@@ -297,7 +297,7 @@ export const BrokerInbox: React.FC = () => {
                   }`}
                 >
                   <span className="text-[10px] font-bold text-outline px-1">
-                    {fromBroker ? 'You' : msg.senderName || selected.buyerName}
+                    {fromBroker ? t('you', 'You') : msg.senderName || selected.buyerName}
                   </span>
                   <div
                     className={`p-3 rounded-2xl text-xs sm:text-sm whitespace-pre-line leading-relaxed shadow-xs ${
@@ -313,7 +313,7 @@ export const BrokerInbox: React.FC = () => {
                   {msg.offer && (
                     <div className="w-full bg-surface-container-lowest rounded-2xl p-3 border-2 border-primary/20 shadow-sm flex flex-col gap-2 mt-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-primary">Purchase Offer</span>
+                        <span className="text-[11px] font-bold text-primary">{t('purchaseOffer', 'Purchase Offer')}</span>
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             msg.offer.status === 'accepted'
@@ -341,14 +341,14 @@ export const BrokerInbox: React.FC = () => {
                             onClick={() => void handleOffer(msg, 'accepted')}
                             className="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700 cursor-pointer"
                           >
-                            Accept
+                            {t('accept', 'Accept')}
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleOffer(msg, 'declined')}
                             className="py-2 rounded-xl bg-surface-container text-on-surface text-[11px] font-bold hover:bg-red-100 hover:text-red-700 cursor-pointer"
                           >
-                            Decline
+                            {t('declineBtn', 'Decline')}
                           </button>
                         </div>
                       )}
@@ -376,7 +376,7 @@ export const BrokerInbox: React.FC = () => {
               type="submit"
               disabled={!input.trim() || sending}
               className="w-10 h-10 rounded-2xl bg-primary text-on-primary flex items-center justify-center disabled:opacity-40 cursor-pointer shrink-0"
-              title="Send"
+              title={t('sendBtn', 'Send')}
             >
               <span className="material-symbols-outlined text-[20px]">
                 {sending ? 'progress_activity' : 'send'}

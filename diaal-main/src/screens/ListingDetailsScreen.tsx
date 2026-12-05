@@ -43,16 +43,16 @@ export const ListingDetailsScreen: React.FC = () => {
         <div className="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4 shadow-sm">
           <span className="material-symbols-outlined text-3xl">home_work</span>
         </div>
-        <h3 className="text-base font-bold text-on-surface">No Listing Selected</h3>
+        <h3 className="text-base font-bold text-on-surface">{t('noListingSelected', 'No Listing Selected')}</h3>
         <p className="text-xs text-on-surface-variant max-w-sm mt-1.5 mb-6 leading-relaxed">
-          The requested property listing is either unavailable or has not been published yet. Browse the marketplace or submit a new property.
+          {t('listingUnavailable', 'The requested property listing is either unavailable or has not been published yet. Browse the marketplace or submit a new property.')}
         </p>
         <div className="flex items-center gap-3">
           <button
             onClick={() => setCurrentScreen(activeTab === 'search' ? 'search' : 'home')}
             className="px-5 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-2xl shadow-sm hover:bg-primary-container transition-colors cursor-pointer"
           >
-            Explore Marketplace
+            {t('exploreMarketplace', 'Explore Marketplace')}
           </button>
           <button
             onClick={() => setCurrentScreen('post')}
@@ -194,7 +194,7 @@ export const ListingDetailsScreen: React.FC = () => {
               <button
                 onClick={handleShare}
                 className="w-9 h-9 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center shadow-sm text-on-surface active:scale-90 transition-transform cursor-pointer hover:bg-surface-container-lowest"
-                title="Share Listing"
+                title={t('shareListing', 'Share Listing')}
               >
                 <span className="material-symbols-outlined text-[18px]">share</span>
               </button>
@@ -348,9 +348,16 @@ export const ListingDetailsScreen: React.FC = () => {
           {/* Description & Key Features */}
           <div className="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col gap-3">
             <h3 className="text-sm font-bold text-on-surface">Property Overview (Faahfaahin)</h3>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              {listing.description || t('noDescription', 'No description provided.')}
-            </p>
+              <p className="text-xs text-on-surface-variant leading-relaxed">
+                {listing.description || t('noDescription', 'No description provided.')}
+              </p>
+
+              {listing.timeAvailable && (
+                <div className="flex items-center gap-2 text-on-surface-variant text-xs mt-1">
+                  <span className="material-symbols-outlined text-primary text-[18px]">access_time</span>
+                  <span>{t('availableTime', 'Available:')} {listing.timeAvailable}</span>
+                </div>
+              )}
 
             {listing.amenities && listing.amenities.length > 0 && (
               <>
@@ -374,7 +381,7 @@ export const ListingDetailsScreen: React.FC = () => {
           {/* Neighborhood Location Panel */}
           <div className="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-on-surface">Neighborhood & Proximity</h3>
+              <h3 className="text-sm font-bold text-on-surface">{t('neighborhoodProximity', 'Neighborhood & Proximity')}</h3>
               <span className="text-xs text-secondary font-semibold flex items-center gap-1">
                 <span className="material-symbols-outlined text-[14px]">lock</span>
                 Private

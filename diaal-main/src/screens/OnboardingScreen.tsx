@@ -13,6 +13,7 @@ interface OnboardingScreenProps {
 
 export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
   const {
+    t,
     language: appLanguage,
     setLanguage: setAppLanguage,
     setCurrentScreen,
@@ -73,124 +74,6 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
     }, 3000);
   };
 
-  // Trilingual copy matrix
-  const t = {
-    so: {
-      brandTag: 'Suuqa Hantida & Dilaaliinta',
-      welcomeTitle: 'Ku Soo Dhawoow DILAAL',
-      welcomeSub: 'Geli email-kaaga iyo furahaaga sirta ah si aad u gasho koontadaada.',
-      tabSignIn: 'Gal Koontadaada',
-      tabSignUp: 'Sameyso Koonto Cusub',
-      fullNameLabel: 'Magacaaga Oo Buuxa',
-      fullNamePlaceholder: 'Geli magacaaga oo buuxa',
-      emailLabel: 'Cinwaanka Email-ka',
-      emailPlaceholder: 'you@example.com',
-      passwordLabel: 'Furaha Sirta ah',
-      passwordPlaceholder: 'Geli furahaaga sirta ah',
-      confirmPasswordLabel: 'Xaqiiji Furaha Sirta ah',
-      confirmPasswordPlaceholder: 'Mar kale geli furaha sirta ah',
-      passwordStrengthWeak: 'Furaha wuu daciifsan yahay (ugu yaraan 6 xaraf)',
-      passwordStrengthMedium: 'Furaha wuu dhexdhexaad yahay',
-      passwordStrengthStrong: 'Furaha waa mid adag oo sugan',
-      rememberMe: 'I xusuuso qalabkan',
-      forgotPassword: 'Ma ilowday furaha sirta ah?',
-      signInBtn: 'Gal Koontadaada (Email Sign In)',
-      signUpBtn: 'Diiwaangeli Koontada Cusub',
-      signingIn: 'Hubinaya xogtaada...',
-      signingUp: 'Abuuraya koontadaada...',
-      signUpSuccess: 'Koontada si guul leh ayaa loo abuuray. Ku gal email-kaaga iyo furahaaga sirta ah.',
-      roleLabel: 'Dooro Doorkaaga Suuqa',
-      roleBuyer: 'Iibsade / Maalgashade',
-      roleSeller: 'Mulkiile Hantiile',
-      roleBroker: 'Dilaal Shatiyaysan',
-      roleReviewer: 'Kormeere Qaanuunka',
-      termsAgreement: 'Waxaan oggolaaday Shuruudaha Adeegga DILAAL & Siyaasadda Xogta.',
-      altExploreGuest: 'Ku sii wad Marti ahaan (Explore as Guest)',
-      forgotModalTitle: 'Dib u helidda Furaha Sirta ah',
-      forgotModalDesc: 'Geli cinwaankaaga email-ka si loogu diro tilmaamaha dib-u-dejinta furaha.',
-      forgotModalBtn: 'Dir Xiriiriyaha Dib-u-Dejinta',
-      forgotModalSuccess:
-        'Codsiga dib-u-dejinta furaha waa la diiwaangeliyay. Haddii koonto ku xiran tahay email-kan, tilmaamaha dib-u-dejinta waa la diri doonaa.',
-      close: 'Xir',
-    },
-    en: {
-      brandTag: 'Real Estate & Brokerage Marketplace',
-      welcomeTitle: 'Sign In to DILAAL',
-      welcomeSub: 'Enter your email and password to access your DILAAL account.',
-      tabSignIn: 'Sign In',
-      tabSignUp: 'Create Account',
-      fullNameLabel: 'Full Legal Name',
-      fullNamePlaceholder: 'Enter your full name',
-      emailLabel: 'Email Address',
-      emailPlaceholder: 'you@example.com',
-      passwordLabel: 'Password',
-      passwordPlaceholder: 'Enter your password',
-      confirmPasswordLabel: 'Confirm Password',
-      confirmPasswordPlaceholder: 'Re-enter your password',
-      passwordStrengthWeak: 'Weak password (minimum 6 characters)',
-      passwordStrengthMedium: 'Medium strength password',
-      passwordStrengthStrong: 'Strong password',
-      rememberMe: 'Remember this device',
-      forgotPassword: 'Forgot password?',
-      signInBtn: 'Sign In with Email',
-      signUpBtn: 'Create Account',
-      signingIn: 'Authenticating credentials...',
-      signingUp: 'Creating account & profile...',
-      signUpSuccess: 'Account created successfully. Sign in with your email and password.',
-      roleLabel: 'Select Your Marketplace Role',
-      roleBuyer: 'Buyer / Investor',
-      roleSeller: 'Property Owner / Seller',
-      roleBroker: 'Dilaal Broker',
-      roleReviewer: 'Cadastre Reviewer',
-      termsAgreement: 'I accept the DILAAL Terms of Service & Data Policy.',
-      altExploreGuest: 'Continue as Guest (Explore Marketplace)',
-      forgotModalTitle: 'Reset Your Password',
-      forgotModalDesc: 'Enter your registered email address and we will send password reset instructions if an account exists.',
-      forgotModalBtn: 'Send Reset Link',
-      forgotModalSuccess:
-        'Password reset request recorded. If an account exists for this email, reset instructions will be sent.',
-      close: 'Close',
-    },
-    ar: {
-      brandTag: 'سوق العقارات والوساطة',
-      welcomeTitle: 'تسجيل الدخول إلى دلال',
-      welcomeSub: 'أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى حسابك في دلال.',
-      tabSignIn: 'تسجيل الدخول',
-      tabSignUp: 'إنشاء حساب جديد',
-      fullNameLabel: 'الاسم القانوني الكامل',
-      fullNamePlaceholder: 'أدخل اسمك الكامل',
-      emailLabel: 'البريد الإلكتروني',
-      emailPlaceholder: 'you@example.com',
-      passwordLabel: 'كلمة المرور',
-      passwordPlaceholder: 'أدخل كلمة المرور',
-      confirmPasswordLabel: 'تأكيد كلمة المرور',
-      confirmPasswordPlaceholder: 'أعد إدخال كلمة المرور',
-      passwordStrengthWeak: 'كلمة المرور ضعيفة (6 أحرف على الأقل)',
-      passwordStrengthMedium: 'كلمة مرور مقبولة',
-      passwordStrengthStrong: 'كلمة مرور قوية',
-      rememberMe: 'تذكر هذا الجهاز',
-      forgotPassword: 'نسيت كلمة المرور؟',
-      signInBtn: 'تسجيل الدخول بالبريد الإلكتروني',
-      signUpBtn: 'إنشاء حساب',
-      signingIn: 'جارٍ التحقق من الهوية...',
-      signingUp: 'جارٍ إنشاء الحساب...',
-      signUpSuccess: 'تم إنشاء الحساب بنجاح. سجّل الدخول ببريدك الإلكتروني وكلمة المرور.',
-      roleLabel: 'اختر دورك في المنصة',
-      roleBuyer: 'مشتري / مستثمر',
-      roleSeller: 'مالك عقار / بائع',
-      roleBroker: 'وسيط عقاري',
-      roleReviewer: 'مراجع السجل العقاري',
-      termsAgreement: 'أوافق على شروط خدمة دلال وسياسة البيانات.',
-      altExploreGuest: 'المتابعة كزائر (تصفح المنصة)',
-      forgotModalTitle: 'استعادة كلمة المرور',
-      forgotModalDesc: 'أدخل بريدك الإلكتروني المسجل وسنرسل تعليمات الاستعادة إذا كان هناك حساب مرتبط به.',
-      forgotModalBtn: 'إرسال رابط الاستعادة',
-      forgotModalSuccess:
-        'تم تسجيل طلب استعادة كلمة المرور. إذا كان هناك حساب مرتبط بهذا البريد، فستُرسل تعليمات الاستعادة.',
-      close: 'إغلاق',
-    },
-  }[language];
-
   // Password strength calculation
   const getPasswordStrength = (pass: string) => {
     if (!pass) return { score: 0, text: '', color: 'bg-slate-200' };
@@ -200,9 +83,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
     if (/[0-9]/.test(pass)) score += 1;
     if (/[^A-Za-z0-9]/.test(pass) || /[A-Z]/.test(pass)) score += 1;
 
-    if (score <= 1) return { score: 1, text: t.passwordStrengthWeak, color: 'bg-rose-500' };
-    if (score <= 3) return { score: 2, text: t.passwordStrengthMedium, color: 'bg-amber-500' };
-    return { score: 3, text: t.passwordStrengthStrong, color: 'bg-emerald-500' };
+    if (score <= 1) return { score: 1, text: t('passwordStrengthWeak', 'Weak password (minimum 6 characters)'), color: 'bg-rose-500' };
+    if (score <= 3) return { score: 2, text: t('passwordStrengthMedium', 'Medium strength password'), color: 'bg-amber-500' };
+    return { score: 3, text: t('passwordStrengthStrong', 'Strong password'), color: 'bg-emerald-500' };
   };
 
   const strength = getPasswordStrength(password);
@@ -215,15 +98,15 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
 
     const cleanEmail = email.trim();
     if (!cleanEmail) {
-      setAuthError('Please enter your email address.');
+      setAuthError(t('authErrorEmailRequired', 'Please enter your email address.'));
       return;
     }
     if (!password) {
-      setAuthError('Please enter your password.');
+      setAuthError(t('authErrorPasswordRequired', 'Please enter your password.'));
       return;
     }
     if (password.length < 6) {
-      setAuthError('Password must be at least 6 characters long.');
+      setAuthError(t('authErrorPasswordTooShort', 'Password must be at least 6 characters long.'));
       return;
     }
 
@@ -231,15 +114,15 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
     try {
       const result = await loginWithEmail(cleanEmail, password);
       if (result.success) {
-        showToast('Authentication confirmed. Welcome to DILAAL!');
+        showToast(t('authToastSignedIn', 'Authentication confirmed. Welcome to DILAAL!'));
         setTimeout(() => {
           handleLoginSuccess();
         }, 500);
       } else {
-        setAuthError(result.error || 'Failed to authenticate. Please check your credentials.');
+        setAuthError(result.error || t('authErrorAuthFailed', 'Failed to authenticate. Please check your credentials.'));
       }
     } catch {
-      setAuthError('An unexpected authentication error occurred.');
+      setAuthError(t('authErrorUnexpected', 'An unexpected authentication error occurred.'));
     } finally {
       setIsLoading(false);
     }
@@ -255,23 +138,23 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
     const cleanEmail = email.trim();
 
     if (!cleanName) {
-      setAuthError('Please enter your full legal name.');
+      setAuthError(t('authErrorNameRequired', 'Please enter your full legal name.'));
       return;
     }
     if (!cleanEmail) {
-      setAuthError('Please enter a valid email address.');
+      setAuthError(t('authErrorEmailValid', 'Please enter a valid email address.'));
       return;
     }
     if (!password || password.length < 6) {
-      setAuthError('Password must be at least 6 characters long.');
+      setAuthError(t('authErrorPasswordTooShort', 'Password must be at least 6 characters long.'));
       return;
     }
     if (password !== confirmPassword) {
-      setAuthError('Passwords do not match. Please verify both entries.');
+      setAuthError(t('authErrorPasswordsDontMatch', 'Passwords do not match. Please verify both entries.'));
       return;
     }
     if (!agreeTerms) {
-      setAuthError('Please accept the DILAAL Terms of Service and Data Policy.');
+      setAuthError(t('authErrorTermsRequired', 'Please accept the DILAAL Terms of Service and Data Policy.'));
       return;
     }
 
@@ -281,15 +164,15 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
       if (result.success) {
         // Registration never signs the user in: send them to the sign-in form
         // with their email prefilled.
-        setAuthNotice(t.signUpSuccess);
+        setAuthNotice(t('signUpSuccess', 'Account created successfully. Sign in with your email and password.'));
         setAuthMode('signin');
         setPassword('');
         setConfirmPassword('');
       } else {
-        setAuthError(result.error || 'Registration failed. Please try again.');
+        setAuthError(result.error || t('authErrorRegistrationFailed', 'Registration failed. Please try again.'));
       }
     } catch {
-      setAuthError('An error occurred during account creation.');
+      setAuthError(t('authErrorAccountCreation', 'An error occurred during account creation.'));
     } finally {
       setIsLoading(false);
     }
@@ -299,7 +182,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
   const handleForgotPasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!forgotPasswordEmail.trim()) {
-      showToast('Please enter your registered email address.');
+      showToast(t('toastEmailRequiredForgot', 'Please enter your registered email address.'));
       return;
     }
     setIsLoading(true);
@@ -309,11 +192,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
     });
     setIsLoading(false);
     if (error) {
-      setForgotError('Could not send the reset link. Check your connection and try again.');
+      setForgotError(t('forgotErrorSendFailed', 'Could not send the reset link. Check your connection and try again.'));
       return;
     }
     setForgotPasswordSubmitted(true);
-    showToast(t.forgotModalSuccess);
+    showToast(t('forgotModalSuccess', 'Password reset request recorded. If an account exists for this email, reset instructions will be sent.'));
   };
 
   return (
@@ -329,7 +212,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
           </div>
           <div>
             <span className="font-black text-lg tracking-wider text-on-surface">DILAAL</span>
-            <p className="text-[10px] text-on-surface-variant hidden xs:block">{t.brandTag}</p>
+            <p className="text-[10px] text-on-surface-variant hidden xs:block">{t('brandTag', 'Real Estate & Brokerage Marketplace')}</p>
           </div>
         </div>
 
@@ -357,7 +240,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
           <button
             type="button"
             onClick={toggleDarkMode}
-            aria-label="Toggle Dark Mode"
+            aria-label={t('toggleDarkMode', 'Toggle Dark Mode')}
             className="w-8 h-8 rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors cursor-pointer border border-outline-variant/30"
           >
             <span className="material-symbols-outlined text-[18px]">
@@ -374,7 +257,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-outline-variant/30 aspect-[16/10] group">
             <img
               src={heroImg}
-              alt="Coastal real estate"
+              alt={t('heroAlt', 'Coastal real estate')}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
@@ -387,10 +270,10 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
             {/* Form Header */}
             <div className="flex flex-col gap-1 text-center sm:text-start">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-                {authMode === 'signin' ? t.welcomeTitle : t.tabSignUp}
+                {authMode === 'signin' ? t('welcomeTitle', 'Sign In to DILAAL') : t('tabSignUp', 'Create Account')}
               </h1>
               <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                {authMode === 'signin' ? t.welcomeSub : t.brandTag}
+                {authMode === 'signin' ? t('welcomeSub', 'Enter your email and password to access your DILAAL account.') : t('brandTag', 'Real Estate & Brokerage Marketplace')}
               </p>
             </div>
 
@@ -410,7 +293,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                 }`}
               >
                 <span className="material-symbols-outlined text-[17px]">login</span>
-                <span>{t.tabSignIn}</span>
+                <span>{t('tabSignIn', 'Sign In')}</span>
               </button>
               <button
                 type="button"
@@ -426,7 +309,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                 }`}
               >
                 <span className="material-symbols-outlined text-[17px]">person_add</span>
-                <span>{t.tabSignUp}</span>
+                <span>{t('tabSignUp', 'Create Account')}</span>
               </button>
             </div>
 
@@ -454,7 +337,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   {/* Email Field */}
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs font-bold text-on-surface">
-                      {t.emailLabel}
+                      {t('emailLabel', 'Email Address')}
                     </label>
                     <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
                       <span className="material-symbols-outlined text-outline text-[18px] mr-2">mail</span>
@@ -463,7 +346,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder={t.emailPlaceholder}
+                        placeholder={t('emailPlaceholder', 'you@example.com')}
                         autoComplete="email"
                         className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-outline focus:outline-none"
                       />
@@ -483,7 +366,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-bold text-on-surface">
-                        {t.passwordLabel}
+                        {t('passwordLabel', 'Password')}
                       </label>
                       <button
                         type="button"
@@ -493,7 +376,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         }}
                         className="text-xs font-semibold text-primary hover:underline cursor-pointer"
                       >
-                        {t.forgotPassword}
+                        {t('forgotPassword', 'Forgot password?')}
                       </button>
                     </div>
                     <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
@@ -503,14 +386,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder={t.passwordPlaceholder}
+                        placeholder={t('passwordPlaceholder', 'Enter your password')}
                         autoComplete="current-password"
                         className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-outline focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        aria-label="Toggle password view"
+                        aria-label={t('togglePasswordView', 'Toggle password view')}
                         className="text-outline hover:text-on-surface transition-colors ml-2 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[18px]">
@@ -530,7 +413,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         className="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer"
                       />
                       <span className="text-xs text-on-surface-variant font-medium">
-                        {t.rememberMe}
+                        {t('rememberMe', 'Remember this device')}
                       </span>
                     </label>
                   </div>
@@ -546,11 +429,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         <span className="material-symbols-outlined text-[18px] animate-spin">
                           progress_activity
                         </span>
-                        <span>{t.signingIn}</span>
+                        <span>{t('signingIn', 'Authenticating credentials...')}</span>
                       </>
                     ) : (
                       <>
-                        <span>{t.signInBtn}</span>
+                        <span>{t('signInBtn', 'Sign In with Email')}</span>
                         <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                       </>
                     )}
@@ -562,7 +445,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   {/* Full Name */}
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs font-bold text-on-surface">
-                      {t.fullNameLabel}
+                      {t('fullNameLabel', 'Full Legal Name')}
                     </label>
                     <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
                       <span className="material-symbols-outlined text-outline text-[18px] mr-2">badge</span>
@@ -571,7 +454,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder={t.fullNamePlaceholder}
+                        placeholder={t('fullNamePlaceholder', 'Enter your full name')}
                         autoComplete="name"
                         className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-outline focus:outline-none"
                       />
@@ -581,7 +464,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   {/* Email Field */}
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs font-bold text-on-surface">
-                      {t.emailLabel}
+                      {t('emailLabel', 'Email Address')}
                     </label>
                     <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
                       <span className="material-symbols-outlined text-outline text-[18px] mr-2">mail</span>
@@ -590,7 +473,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder={t.emailPlaceholder}
+                        placeholder={t('emailPlaceholder', 'you@example.com')}
                         autoComplete="email"
                         className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-outline focus:outline-none"
                       />
@@ -600,7 +483,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   {/* Password Field with Strength Bar */}
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs font-bold text-on-surface">
-                      {t.passwordLabel}
+                      {t('passwordLabel', 'Password')}
                     </label>
                     <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
                       <span className="material-symbols-outlined text-outline text-[18px] mr-2">lock</span>
@@ -609,14 +492,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder={t.passwordPlaceholder}
+                        placeholder={t('passwordPlaceholder', 'Enter your password')}
                         autoComplete="new-password"
                         className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-outline focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        aria-label="Toggle password view"
+                        aria-label={t('togglePasswordView', 'Toggle password view')}
                         className="text-outline hover:text-on-surface transition-colors ml-2 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[18px]">
@@ -646,7 +529,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   {/* Confirm Password Field */}
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs font-bold text-on-surface">
-                      {t.confirmPasswordLabel}
+                      {t('confirmPasswordLabel', 'Confirm Password')}
                     </label>
                     <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
                       <span className="material-symbols-outlined text-outline text-[18px] mr-2">lock_reset</span>
@@ -655,14 +538,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         required
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder={t.confirmPasswordPlaceholder}
+                        placeholder={t('confirmPasswordPlaceholder', 'Re-enter your password')}
                         autoComplete="new-password"
                         className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-outline focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        aria-label="Toggle confirm password view"
+                        aria-label={t('toggleConfirmPasswordView', 'Toggle confirm password view')}
                         className="text-outline hover:text-on-surface transition-colors ml-2 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[18px]">
@@ -672,7 +555,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                     </div>
                     {confirmPassword && password !== confirmPassword && (
                       <span className="text-[10px] font-semibold text-error">
-                        Passwords do not match
+{t('passwordsDoNotMatch', 'Passwords do not match')}
                       </span>
                     )}
                   </div>
@@ -686,7 +569,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                       className="w-4 h-4 mt-0.5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer"
                     />
                     <span className="text-xs text-on-surface-variant leading-relaxed">
-                      {t.termsAgreement}
+                      {t('termsAgreement', 'I accept the DILAAL Terms of Service & Data Policy.')}
                     </span>
                   </label>
 
@@ -701,11 +584,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                         <span className="material-symbols-outlined text-[18px] animate-spin">
                           progress_activity
                         </span>
-                        <span>{t.signingUp}</span>
+                        <span>{t('signingUp', 'Creating account & profile...')}</span>
                       </>
                     ) : (
                       <>
-                        <span>{t.signUpBtn}</span>
+                        <span>{t('signUpBtn', 'Create Account')}</span>
                         <span className="material-symbols-outlined text-[18px]">verified_user</span>
                       </>
                     )}
@@ -719,7 +602,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
 
       {/* Footer Legal */}
       <footer className="w-full py-4 px-6 border-t border-outline-variant/20 bg-surface/80 text-center text-[11px] text-on-surface-variant flex items-center justify-center max-w-7xl mx-auto">
-        <span>© 2026 DILAAL. All rights reserved.</span>
+        <span>{t('copyright', '© 2026 DILAAL. All rights reserved.')}</span>
       </footer>
 
       {/* Forgot Password Modal */}
@@ -732,8 +615,8 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   <span className="material-symbols-outlined text-[20px]">lock_reset</span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-on-surface">{t.forgotModalTitle}</h3>
-                  <p className="text-[10px] text-on-surface-variant">Account Recovery</p>
+                  <h3 className="text-sm font-bold text-on-surface">{t('forgotModalTitle', 'Reset Your Password')}</h3>
+                  <p className="text-[10px] text-on-surface-variant">{t('accountRecovery', 'Account Recovery')}</p>
                 </div>
               </div>
               <button
@@ -751,7 +634,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
             {!forgotPasswordSubmitted ? (
               <form onSubmit={handleForgotPasswordSubmit} className="flex flex-col gap-4">
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  {t.forgotModalDesc}
+                  {t('forgotModalDesc', 'Enter your registered email address and we will send password reset instructions if an account exists.')}
                 </p>
                 <div className="flex items-center px-3.5 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
                   <span className="material-symbols-outlined text-outline text-[18px] mr-2">mail</span>
@@ -760,7 +643,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                     required
                     value={forgotPasswordEmail}
                     onChange={(e) => setForgotPasswordEmail(e.target.value)}
-                    placeholder={t.emailPlaceholder}
+                    placeholder={t('emailPlaceholder', 'you@example.com')}
                     className="w-full bg-transparent text-sm font-semibold text-on-surface focus:outline-none"
                   />
                 </div>
@@ -780,7 +663,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                       progress_activity
                     </span>
                   ) : (
-                    <span>{t.forgotModalBtn}</span>
+                    <span>{t('forgotModalBtn', 'Send Reset Link')}</span>
                   )}
                 </button>
               </form>
@@ -790,7 +673,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   <span className="material-symbols-outlined text-[28px]">mark_email_read</span>
                 </div>
                 <p className="text-xs font-semibold text-on-surface leading-relaxed">
-                  {t.forgotModalSuccess}
+                  {t('forgotModalSuccess', 'Password reset request recorded. If an account exists for this email, reset instructions will be sent.')}
                 </p>
                 <button
                   type="button"
@@ -800,7 +683,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = (props) => {
                   }}
                   className="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-bold text-on-surface cursor-pointer mt-1"
                 >
-                  {t.close}
+                  {t('close', 'Close')}
                 </button>
               </div>
             )}

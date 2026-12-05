@@ -215,7 +215,7 @@ export const CallOverlay: React.FC = () => {
               <p className="font-mono text-[11px] text-white/70">{formatTimer(session.seconds)}</p>
             </div>
             <span className="shrink-0 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
-              Live
+              {t('live', 'Live')}
             </span>
           </div>
 

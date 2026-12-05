@@ -262,19 +262,19 @@ export const DealTrackerScreen: React.FC = () => {
                       <div className="flex items-center justify-between gap-1 mb-1">
                         <div className="flex items-center gap-1.5">
                           <span className="inline-block w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
-                          <span className="text-[11px] uppercase font-bold text-secondary">
-                            {isCompleted ? 'Completed' : 'Active Milestone'}
-                          </span>
+                      <span className="text-[11px] uppercase font-bold text-secondary">
+                        {isCompleted ? t('completedStatus', 'Completed') : t('activeMilestoneStatus', 'Active Milestone')}
+                      </span>
                         </div>
-                        <span
-                          className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                            isCompleted
-                              ? 'bg-primary-fixed text-primary'
-                              : 'bg-secondary-fixed text-on-secondary-fixed'
-                          }`}
-                        >
-                          {isCompleted ? 'Paid & Escrowed' : 'Action Needed'}
-                        </span>
+                          <span
+                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                              isCompleted
+                                ? 'bg-primary-fixed text-primary'
+                                : 'bg-secondary-fixed text-on-secondary-fixed'
+                            }`}
+                          >
+                            {isCompleted ? t('paidAndEscrowed', 'Paid & Escrowed') : t('actionNeeded', 'Action Needed')}
+                          </span>
                       </div>
 
                       <h4 className="text-sm font-bold text-on-surface">{m.title}</h4>
@@ -295,9 +295,9 @@ export const DealTrackerScreen: React.FC = () => {
                       {!escrowDeal.depositPaid ? (
                         <>
                           <div className="mt-3 flex flex-col gap-2">
-                            <label className="text-[11px] font-bold text-on-surface uppercase tracking-wider">
-                              Select Payment Channel
-                            </label>
+                           <label className="text-[11px] font-bold text-on-surface uppercase tracking-wider">
+                             {t('selectPaymentChannel', 'Select Payment Channel')}
+                           </label>
 
                             {/* Mobile Money */}
                             <div
@@ -315,14 +315,14 @@ export const DealTrackerScreen: React.FC = () => {
                                       phone_android
                                     </span>
                                   </div>
-                                  <div className="flex flex-col">
-                                    <span className="text-xs font-bold text-on-surface">
-                                      Mobile Money Instant
-                                    </span>
-                                    <span className="text-[10px] text-on-surface-variant">
-                                      Hormuud EVC Plus • Telesom Zaad • Sahal
-                                    </span>
-                                  </div>
+                                   <div className="flex flex-col">
+                                     <span className="text-xs font-bold text-on-surface">
+                                       {t('mobileMoneyInstant', 'Mobile Money Instant')}
+                                     </span>
+                                     <span className="text-[10px] text-on-surface-variant">
+                                       {t('mobileMoneyProviders', 'Hormuud EVC Plus • Telesom Zaad • Sahal')}
+                                     </span>
+                                   </div>
                                 </div>
                                 <div
                                   className={`w-5 h-5 rounded-full flex items-center justify-center ${
@@ -367,14 +367,14 @@ export const DealTrackerScreen: React.FC = () => {
                                       credit_card
                                     </span>
                                   </div>
-                                  <div className="flex flex-col">
-                                    <span className="text-xs font-bold text-on-surface">
-                                      Diaspora Global Card
-                                    </span>
-                                    <span className="text-[10px] text-on-surface-variant">
-                                      Visa • Mastercard • Apple Pay (Instant)
-                                    </span>
-                                  </div>
+                                   <div className="flex flex-col">
+                                     <span className="text-xs font-bold text-on-surface">
+                                       {t('diasporaGlobalCard', 'Diaspora Global Card')}
+                                     </span>
+                                     <span className="text-[10px] text-on-surface-variant">
+                                       {t('cardProviders', 'Visa • Mastercard • Apple Pay (Instant)')}
+                                     </span>
+                                   </div>
                                 </div>
                                 <div
                                   className={`w-5 h-5 rounded-full flex items-center justify-center ${
@@ -420,14 +420,14 @@ export const DealTrackerScreen: React.FC = () => {
                                       account_balance
                                     </span>
                                   </div>
-                                  <div className="flex flex-col">
-                                    <span className="text-xs font-bold text-on-surface">
-                                      Bank Wire / Remittance
-                                    </span>
-                                    <span className="text-[10px] text-on-surface-variant">
-                                      Dahabshiil • IBS Bank • Salaam Somali
-                                    </span>
-                                  </div>
+                                   <div className="flex flex-col">
+                                     <span className="text-xs font-bold text-on-surface">
+                                       {t('bankWireRemittance', 'Bank Wire / Remittance')}
+                                     </span>
+                                     <span className="text-[10px] text-on-surface-variant">
+                                       {t('bankWireProviders', 'Dahabshiil • IBS Bank • Salaam Somali')}
+                                     </span>
+                                   </div>
                                 </div>
                                 <div
                                   className={`w-5 h-5 rounded-full flex items-center justify-center ${
@@ -547,7 +547,7 @@ export const DealTrackerScreen: React.FC = () => {
                       </span>
                     ) : (
                       <span className="text-[10px] text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded-md flex-shrink-0">
-                        {isCompleted ? 'Done' : 'Pending'}
+                        {isCompleted ? t('doneStatus', 'Done') : t('pendingStatus', 'Pending')}
                       </span>
                     )}
                   </div>
@@ -601,23 +601,23 @@ export const DealTrackerScreen: React.FC = () => {
                 <span className="text-xs text-primary font-bold font-mono">{escrowDeal.dealNumber}</span>
               </div>
 
-              <div className="w-full grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => setIsSuccessModalOpen(false)}
-                  className="py-3 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold rounded-xl cursor-pointer"
-                >
-                  Close
-                </button>
-                <button
-                  onClick={() => {
-                    setIsSuccessModalOpen(false);
-                    setIsReceiptModalOpen(true);
-                  }}
-                  className="py-3 bg-primary-container text-on-primary text-xs font-bold rounded-xl shadow cursor-pointer hover:bg-tertiary-container"
-                >
-                  View Receipt
-                </button>
-              </div>
+                <div className="w-full grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setIsSuccessModalOpen(false)}
+                    className="py-3 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold rounded-xl cursor-pointer"
+                  >
+                    {t('closeButton', 'Close')}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setIsSuccessModalOpen(false);
+                      setIsReceiptModalOpen(true);
+                    }}
+                    className="py-3 bg-primary-container text-on-primary text-xs font-bold rounded-xl shadow cursor-pointer hover:bg-tertiary-container"
+                  >
+                    {t('viewReceiptButton', 'View Receipt')}
+                  </button>
+                </div>
             </div>
           </div>
         )}
@@ -689,12 +689,12 @@ export const DealTrackerScreen: React.FC = () => {
                     currentMilestoneId: escrowDeal.currentMilestoneId,
                     selectedChannel: escrowDeal.selectedPaymentChannel,
                     depositPaid: escrowDeal.depositPaid,
-                    mode: escrowDeal.isSandbox ? 'Sandbox' : 'Standard',
+                    mode: escrowDeal.isSandbox ? t('sandboxMode', 'Sandbox') : t('standardMode', 'Standard'),
                     timestamp: new Date().toISOString(),
                     auditReference: auditReference,
                     disclaimer:
                       escrowDeal.sandboxNotice ||
-                      'This receipt reflects the current recorded deal state.',
+                      t('receiptDisclaimer', 'This receipt reflects the current recorded deal state.'),
                   };
                   const blob = new Blob([JSON.stringify(receiptData, null, 2)], { type: 'application/json' });
                   const url = URL.createObjectURL(blob);

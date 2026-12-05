@@ -2502,22 +2502,82 @@ app.get('/api/admin/audit-logs', requireAdmin, async (req, res) => {
   }
 });
 
-// --- Settings ---
-app.get('/api/admin/settings', requireAdmin, async (_req, res) => {
-  try {
-    if (!supabaseAdmin) return res.status(503).json({ error: 'Server not configured.' });
+// --- Settings (durable, DB-backed with env fallback) ---
+const DEFAULT_SETTINGS = {
+  marketplaceName: 'DILAAL',
+  escrowMode: 'sandbox_pilot',
+  registrationEnabled: true,
+  emailConfirmationRequired: false,
+  defaultCurrency: 'USD',
+  supportedPaymentMethods: [
+    'evc_plus',
+    'zaad',
+    'sahal',
+    'edahab',
+    'mpesa',
+    'card_stripe',
+    'bank_wire',
+  ],
+};
 
-    return res.json({
-      marketplaceName: process.env.MARKETPLACE_NAME || 'DILAAL',
-      escrowMode: process.env.ESCROW_MODE || 'sandbox_pilot',
-      registrationEnabled: process.env.REGISTRATION_ENABLED !== 'false',
-      emailConfirmationRequired: process.env.EMAIL_CONFIRMATION_REQUIRED === 'true',
-      defaultCurrency: process.env.DEFAULT_CURRENCY || 'USD',
-      supportedPaymentMethods: (process.env.SUPPORTED_PAYMENT_METHODS || 'evc_plus,zaad,sahal,edahab,mpesa,card_stripe,bank_wire')
+const settingKeys: Record<string, keyof typeof DEFAULT_SETTINGS> = {
+  marketplaceName: 'marketplaceName',
+  escrowMode: 'escrowMode',
+  registrationEnabled: 'registrationEnabled',
+  emailConfirmationRequired: 'emailConfirmationRequired',
+  defaultCurrency: 'defaultCurrency',
+  supportedPaymentMethods: 'supportedPaymentMethods',
+};
+
+function envFor(key: string): unknown {
+  switch (key) {
+    case 'registrationEnabled':
+      return process.env.REGISTRATION_ENABLED !== 'false';
+    case 'emailConfirmationRequired':
+      return process.env.EMAIL_CONFIRMATION_REQUIRED === 'true';
+    case 'defaultCurrency':
+      return process.env.DEFAULT_CURRENCY || DEFAULT_SETTINGS.defaultCurrency;
+    case 'supportedPaymentMethods':
+      return (process.env.SUPPORTED_PAYMENT_METHODS || DEFAULT_SETTINGS.supportedPaymentMethods.join(','))
         .split(',')
         .map((s) => s.trim())
-        .filter(Boolean),
-    });
+        .filter(Boolean);
+    case 'marketplaceName':
+      return process.env.MARKETPLACE_NAME || DEFAULT_SETTINGS.marketplaceName;
+    case 'escrowMode':
+      return process.env.ESCROW_MODE || DEFAULT_SETTINGS.escrowMode;
+    default:
+      return DEFAULT_SETTINGS[key as keyof typeof DEFAULT_SETTINGS];
+  }
+}
+
+app.get('/api/admin/settings', requireAdmin, async (_req, res) => {
+  try {
+    const settings: Record<string, unknown> = { ...DEFAULT_SETTINGS };
+
+    // Environment variables provide deployment-time defaults.
+    for (const key of Object.keys(settingKeys)) {
+      settings[key] = envFor(key);
+    }
+
+    if (supabaseAdmin) {
+      const { data: rows, error } = await supabaseAdmin
+        .from('system_settings')
+        .select('key, value')
+        .order('key');
+
+      if (!error && rows) {
+        for (const row of rows) {
+          try {
+            settings[row.key] = row.value;
+          } catch {
+            // ignore malformed rows
+          }
+        }
+      }
+    }
+
+    return res.json(settings);
   } catch (err) {
     console.error('[DILAAL] admin settings failed:', err);
     return res.status(500).json({ error: 'Failed to load settings.' });
@@ -2529,40 +2589,63 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
     if (!supabaseAdmin) return res.status(503).json({ error: 'Server not configured.' });
 
     const body = req.body ?? {};
-    if (typeof body.marketplaceName === 'string' && body.marketplaceName.trim()) {
-      process.env.MARKETPLACE_NAME = body.marketplaceName.trim();
-    }
-    if (typeof body.escrowMode === 'string' && body.escrowMode.trim()) {
-      process.env.ESCROW_MODE = body.escrowMode.trim();
-    }
-    if (typeof body.registrationEnabled === 'boolean') {
-      process.env.REGISTRATION_ENABLED = String(body.registrationEnabled);
-    }
-    if (typeof body.emailConfirmationRequired === 'boolean') {
-      process.env.EMAIL_CONFIRMATION_REQUIRED = String(body.emailConfirmationRequired);
-    }
-    if (typeof body.defaultCurrency === 'string' && body.defaultCurrency.trim()) {
-      process.env.DEFAULT_CURRENCY = body.defaultCurrency.trim().toUpperCase();
-    }
-    if (Array.isArray(body.supportedPaymentMethods)) {
-      const methods = body.supportedPaymentMethods
-        .filter((m: unknown): m is string => typeof m === 'string' && m.trim().length > 0)
-        .map((m: string) => m.trim());
-      if (methods.length > 0) process.env.SUPPORTED_PAYMENT_METHODS = methods.join(',');
+
+    const upserts: Array<{ key: string; value: unknown; updated_at: string }> = [];
+    const now = new Date().toISOString();
+
+    for (const [key, value] of Object.entries(body)) {
+      if (!(key in settingKeys)) continue;
+
+      switch (key) {
+        case 'marketplaceName':
+        case 'escrowMode':
+        case 'defaultCurrency':
+          if (typeof value === 'string' && value.trim()) {
+            upserts.push({ key, value: value.trim(), updated_at: now });
+          }
+          break;
+        case 'registrationEnabled':
+        case 'emailConfirmationRequired':
+          if (typeof value === 'boolean') {
+            upserts.push({ key, value, updated_at: now });
+          }
+          break;
+        case 'supportedPaymentMethods':
+          if (Array.isArray(value)) {
+            const methods = value
+              .filter((m: unknown): m is string => typeof m === 'string' && m.trim().length > 0)
+              .map((m: string) => m.trim());
+            if (methods.length > 0) upserts.push({ key, value: methods, updated_at: now });
+          }
+          break;
+      }
     }
 
-    return res.json({
-      marketplaceName: process.env.MARKETPLACE_NAME || 'DILAAL',
-      escrowMode: process.env.ESCROW_MODE || 'sandbox_pilot',
-      registrationEnabled: process.env.REGISTRATION_ENABLED !== 'false',
-      emailConfirmationRequired: process.env.EMAIL_CONFIRMATION_REQUIRED === 'true',
-      defaultCurrency: process.env.DEFAULT_CURRENCY || 'USD',
-      supportedPaymentMethods: (process.env.SUPPORTED_PAYMENT_METHODS || 'evc_plus,zaad,sahal,edahab,mpesa,card_stripe,bank_wire')
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
-      note: 'Updated for this running server process. Persist values in deployment environment variables for durability.',
-    });
+    if (upserts.length > 0) {
+      const { error } = await supabaseAdmin
+        .from('system_settings')
+        .upsert(upserts, { onConflict: 'key' });
+
+      if (error) throw error;
+    }
+
+    // Re-read from DB so the response reflects persisted state.
+    const { data: rows } = await supabaseAdmin.from('system_settings').select('key, value');
+    const persisted: Record<string, unknown> = { ...DEFAULT_SETTINGS };
+    for (const key of Object.keys(settingKeys)) {
+      persisted[key] = envFor(key);
+    }
+    if (rows) {
+      for (const row of rows) {
+        try {
+          persisted[row.key] = row.value;
+        } catch {
+          // ignore malformed rows
+        }
+      }
+    }
+
+    return res.json(persisted);
   } catch (err) {
     console.error('[DILAAL] admin settings update failed:', err);
     return res.status(500).json({ error: 'Failed to update settings.' });

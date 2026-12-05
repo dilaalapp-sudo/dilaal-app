@@ -83,6 +83,7 @@ export function mapSupabaseListing(row: Record<string, unknown>): PropertyListin
     countryCode: (row.country_code as PropertyListing['countryCode']) || 'SO',
     location: String(row.location || ''),
     locationDetails: String(row.location_details || ''),
+    timeAvailable: row.time_available ? String(row.time_available) : undefined,
     registryNumber: String(row.registry_number || ''),
     beds: row.beds !== undefined && row.beds !== null ? Number(row.beds) : undefined,
     baths: row.baths !== undefined && row.baths !== null ? Number(row.baths) : undefined,
@@ -126,6 +127,7 @@ export function mapListingToSupabase(listing: Partial<PropertyListing>): Record<
   if (listing.countryCode !== undefined) row.country_code = listing.countryCode;
   if (listing.location !== undefined) row.location = listing.location;
   if (listing.locationDetails !== undefined) row.location_details = listing.locationDetails;
+  if (listing.timeAvailable !== undefined) row.time_available = listing.timeAvailable;
   if (listing.registryNumber !== undefined) row.registry_number = listing.registryNumber;
   if (listing.beds !== undefined) row.beds = listing.beds;
   if (listing.baths !== undefined) row.baths = listing.baths;

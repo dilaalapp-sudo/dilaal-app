@@ -41,14 +41,14 @@ export const DeedModal: React.FC<DeedModalProps> = ({
               <span className="material-symbols-outlined text-[22px]">verified</span>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Title Registry Audit Record</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('deedAuditTitle', 'Title Registry Audit Record')}</h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">{resolvedAuthority}</p>
             </div>
           </div>
           <button
             onClick={onClose}
             className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
-            aria-label="Close modal"
+            aria-label={t('closeModalAria', 'Close modal')}
           >
             <span className="material-symbols-outlined text-sm">close</span>
           </button>
@@ -59,43 +59,43 @@ export const DeedModal: React.FC<DeedModalProps> = ({
           <div className="flex items-start justify-between">
             <div>
               <span className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 tracking-wider">
-                {isAuditVerified ? 'Audited Registry Filing' : 'Registry Record'}
+                {isAuditVerified ? t('auditedRegistryFiling', 'Audited Registry Filing') : t('registryRecord', 'Registry Record')}
               </span>
               <h4 className="text-base font-bold text-slate-900 dark:text-white font-mono">{resolvedRegistryNumber}</h4>
             </div>
             {isAuditVerified && (
               <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
-                Audit Verified
+                {t('auditVerified', 'Audit Verified')}
               </span>
             )}
           </div>
 
           <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
             <div className="flex justify-between border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
-              <span className="text-slate-500 dark:text-slate-400">Target Asset:</span>
+              <span className="text-slate-500 dark:text-slate-400">{t('targetAssetLabel', 'Target Asset:')}</span>
               <span className="font-semibold text-right truncate max-w-[200px]">{propertyTitle || notOnFile}</span>
             </div>
             <div className="flex justify-between border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
-              <span className="text-slate-500 dark:text-slate-400">Issuing Registry:</span>
+              <span className="text-slate-500 dark:text-slate-400">{t('issuingAuthority', 'Issuing Registry')}:</span>
               <span className="font-semibold">{resolvedAuthority}</span>
             </div>
             <div className="flex justify-between border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
-              <span className="text-slate-500 dark:text-slate-400">Audited By:</span>
+              <span className="text-slate-500 dark:text-slate-400">{t('auditedByLabel', 'Audited By:')}</span>
               <span className="font-semibold">{resolvedAuditedBy}</span>
             </div>
             <div className="flex justify-between border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
-              <span className="text-slate-500 dark:text-slate-400">Verification Date:</span>
+              <span className="text-slate-500 dark:text-slate-400">{t('verificationDateLabel', 'Verification Date:')}</span>
               <span className="font-semibold">{resolvedVerifiedAt}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">Evidence Reference:</span>
+              <span className="text-slate-500 dark:text-slate-400">{t('evidenceReferenceLabel', 'Evidence Reference:')}</span>
               <span className="font-mono text-emerald-700 dark:text-emerald-400">{resolvedDocumentRef}</span>
             </div>
           </div>
 
           {primaryEvidence?.notes && (
             <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-              <span className="font-semibold text-slate-900 dark:text-white block mb-0.5">Auditor Notes:</span>
+              <span className="font-semibold text-slate-900 dark:text-white block mb-0.5">{t('auditorNotesLabel', 'Auditor Notes:')}</span>
               {primaryEvidence.notes}
             </div>
           )}
@@ -104,7 +104,7 @@ export const DeedModal: React.FC<DeedModalProps> = ({
           <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 flex items-start gap-2">
             <span className="material-symbols-outlined text-amber-700 dark:text-amber-400 text-[18px] shrink-0 mt-0.5">info</span>
             <p className="text-[10px] text-amber-800 dark:text-amber-300 leading-relaxed">
-              <strong>Evidence-Based Disclosure:</strong> This view only reflects registry evidence uploaded for this listing. Buyers are advised to engage independent legal counsel prior to closing.
+              <strong>{t('evidenceDisclosureLabel', 'Evidence-Based Disclosure:')}</strong> {t('evidenceDisclosureBody', 'This view only reflects registry evidence uploaded for this listing. Buyers are advised to engage independent legal counsel prior to closing.')}
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export const DeedModal: React.FC<DeedModalProps> = ({
           <span className="material-symbols-outlined text-[16px]">
             {isDownloaded ? 'task_alt' : 'download'}
           </span>
-          <span>{isDownloaded ? 'Record Saved' : 'Download Record (.json)'}</span>
+          <span>{isDownloaded ? t('recordSaved', 'Record Saved') : t('downloadRecord', 'Download Record (.json)')}</span>
         </button>
       </div>
     </div>

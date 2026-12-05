@@ -31,7 +31,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     }`;
 
   return (
-    <nav className={pillClass} aria-label="Bottom Navigation">
+    <nav className={pillClass} aria-label={t('navAriaLabel', 'Bottom Navigation')}>
       <div className={pillInner}>
         {/* Home */}
         <button

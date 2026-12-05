@@ -34,6 +34,7 @@ export const PostListingScreen: React.FC = () => {
   const [price, setPrice] = useState('');
   const [listingCountry, setListingCountry] = useState<CountryCode>(selectedCountry);
   const [areaSize, setAreaSize] = useState('');
+  const [timeAvailable, setTimeAvailable] = useState('');
   const [locationName, setLocationName] = useState('');
   const [streetAddress, setStreetAddress] = useState('');
   const [description, setDescription] = useState('');
@@ -100,6 +101,7 @@ export const PostListingScreen: React.FC = () => {
 
   const resetCategoryFields = () => {
     setAreaSize('');
+    setTimeAvailable('');
     setDocName('');
     setDocPath('');
     setDocMime('');
@@ -164,7 +166,7 @@ export const PostListingScreen: React.FC = () => {
     e.target.value = '';
     if (files.length === 0) return;
     if (!authUserId) {
-      setValidationError('Sign in again before uploading photos.');
+      setValidationError(t('signInBeforePhotos', 'Sign in again before uploading photos.'));
       return;
     }
 
@@ -180,8 +182,8 @@ export const PostListingScreen: React.FC = () => {
     if (failed) {
       setValidationError(
         urls.length > 0
-          ? `Some photos could not be uploaded (${failed.error}).`
-          : failed.error || 'Photos could not be uploaded. Please try again.'
+          ? `${t('somePhotosFailed', 'Some photos could not be uploaded')} (${failed.error}).`
+          : failed.error || t('photosUploadFailed', 'Photos could not be uploaded. Please try again.')
       );
     }
   };
@@ -196,7 +198,7 @@ export const PostListingScreen: React.FC = () => {
     setDocSize('');
     setValidationError(null);
     if (!authUserId) {
-      setValidationError('Sign in again before uploading documents.');
+      setValidationError(t('signInBeforeDocs', 'Sign in again before uploading documents.'));
       return;
     }
 
@@ -217,36 +219,36 @@ export const PostListingScreen: React.FC = () => {
 
     if (currentStep === 1) {
       if (!category) {
-        setValidationError('Please select an asset category.');
+        setValidationError(t('selectAssetCategoryError', 'Please select an asset category.'));
         return false;
       }
     } else if (currentStep === 2) {
       if (!title.trim() || title.trim().length < 5) {
-        setValidationError('Listing headline must be at least 5 characters long.');
+        setValidationError(t('headlineMinLengthError', 'Listing headline must be at least 5 characters long.'));
         return false;
       }
       const numPrice = Number(price);
       if (!price.trim() || isNaN(numPrice) || numPrice <= 0) {
-        setValidationError('Please specify a valid price greater than 0.');
+        setValidationError(t('validPriceError', 'Please specify a valid price greater than 0.'));
         return false;
       }
       if (category === 'car' && !makeModel.trim()) {
-        setValidationError('Please specify vehicle make and model.');
+        setValidationError(t('vehicleMakeModelError', 'Please specify vehicle make and model.'));
         return false;
       }
     } else if (currentStep === 3) {
       if (!locationName.trim()) {
-        setValidationError('Please enter a city or municipal district.');
+        setValidationError(t('cityDistrictError', 'Please enter a city or municipal district.'));
         return false;
       }
     } else if (currentStep === 4) {
       if (photos.length === 0) {
-        setValidationError('Please include at least one photo of the asset.');
+        setValidationError(t('atLeastOnePhotoError', 'Please include at least one photo of the asset.'));
         return false;
       }
     } else if (currentStep === 5) {
       if (!docName.trim() || !registryNumber.trim()) {
-        setValidationError('Please provide official registration number and document reference.');
+        setValidationError(t('registrationDocError', 'Please provide official registration number and document reference.'));
         return false;
       }
     }
@@ -336,7 +338,7 @@ export const PostListingScreen: React.FC = () => {
     }
     if (!authUserId) {
       setValidationError(
-        'You need to be signed in to publish a listing. Open the Profile tab, sign in, then submit again.'
+        t('signInToPublishError', 'You need to be signed in to publish a listing. Open the Profile tab, sign in, then submit again.')
       );
       scrollToValidationError();
       return;
@@ -354,6 +356,7 @@ export const PostListingScreen: React.FC = () => {
       countryCode: listingCountry,
       location: locationName.trim(),
       locationDetails: [streetAddress.trim(), locationName.trim()].filter(Boolean).join(', '),
+      timeAvailable: timeAvailable.trim(),
       registryNumber: registryNumber.trim(),
       category,
       image: photos[0] || '',
@@ -391,7 +394,7 @@ export const PostListingScreen: React.FC = () => {
     });
 
     setIsSubmitting(false);
-    setToastMessage(`${selectedCategoryName || category} listing submitted for review.`);
+    setToastMessage(t('listingSubmittedToast', '{{category}} listing submitted for review.').replace('{{category}}', selectedCategoryName || category));
     setShowToast(true);
 
     setTimeout(() => {
@@ -413,17 +416,17 @@ export const PostListingScreen: React.FC = () => {
                 onClick={handleBack}
                 className="w-9 h-9 -ml-1.5 rounded-2xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all cursor-pointer shrink-0"
                 title={t('back', 'Back')}
-                aria-label="Back"
+                aria-label={t('back', 'Back')}
               >
                 <span className="material-symbols-outlined text-[22px]">arrow_back</span>
               </button>
               <span className="text-xs font-bold uppercase tracking-wider text-secondary truncate">
-                Step {currentStep} of 5
+                {t('stepWord', 'Step')} {currentStep} {t('ofWord', 'of')} 5
               </span>
             </div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-xs font-bold shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-              {currentStep * 20}% Completed
+              {currentStep * 20}% {t('completedWord', 'Completed')}
             </span>
           </div>
 
@@ -487,7 +490,7 @@ export const PostListingScreen: React.FC = () => {
               </label>
               {categories.length === 0 ? (
                 <div className="p-4 rounded-2xl bg-surface-container-lowest border border-dashed border-outline-variant/30 text-center text-xs text-on-surface-variant">
-                  No categories are available yet. An administrator must add one in the admin panel.
+                  {t('noCategoriesAvailable', 'No categories are available yet. An administrator must add one in the admin panel.')}
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -527,23 +530,23 @@ export const PostListingScreen: React.FC = () => {
                 <span className="material-symbols-outlined text-primary text-[22px] mt-0.5">info</span>
                 <div>
                   <h4 className="text-xs font-bold text-on-surface">
-                    {category === 'house' && 'Residential House / Villa Workflow'}
-                    {category === 'land' && 'Land & Plot Listing Workflow'}
-                    {category === 'car' && 'Vehicle Listing Details'}
-                    {category === 'rental' && 'Residential Tenancy & Lease Agreement Workflow'}
-                    {category === 'commercial' && 'Commercial Plaza & Business Space Workflow'}
+                    {category === 'house' && t('workflowHouse', 'Residential House / Villa Workflow')}
+                    {category === 'land' && t('workflowLand', 'Land & Plot Listing Workflow')}
+                    {category === 'car' && t('workflowCar', 'Vehicle Listing Details')}
+                    {category === 'rental' && t('workflowRental', 'Residential Tenancy & Lease Agreement Workflow')}
+                    {category === 'commercial' && t('workflowCommercial', 'Commercial Plaza & Business Space Workflow')}
                     {!['house', 'land', 'car', 'rental', 'commercial'].includes(category) &&
-                      `${selectedCategoryName} Listing Workflow`}
+                      `${selectedCategoryName} ${t('workflowGeneric', 'Listing Workflow')}`}
                   </h4>
                   <p className="text-[11px] text-on-surface-variant mt-0.5 leading-relaxed">
-                    {category === 'house' && 'Configured for residential compounds, bedrooms, bathrooms, and municipal title deeds.'}
-                    {category === 'land' && 'Configured for boos dimensions (e.g. 20x20m), boundary survey pegs, zoning, and cadastral maps.'}
-                    {category === 'car' && 'Configured for vehicle make/model, model year, odometer mileage, 4WD specs, and port customs duty.'}
-                    {category === 'rental' && 'Configured for monthly rental terms, furnishing status, security deposits, and tenancy contracts.'}
-                    {category === 'commercial' && 'Configured for commercial plazas, usable floor area, heavy generators, and trade zoning.'}
+                    {category === 'house' && t('descHouse', 'Configured for residential compounds, bedrooms, bathrooms, and municipal title deeds.')}
+                    {category === 'land' && t('descLand', 'Configured for boos dimensions (e.g. 20x20m), boundary survey pegs, zoning, and cadastral maps.')}
+                    {category === 'car' && t('descCar', 'Configured for vehicle make/model, model year, odometer mileage, 4WD specs, and port customs duty.')}
+                    {category === 'rental' && t('descRental', 'Configured for monthly rental terms, furnishing status, security deposits, and tenancy contracts.')}
+                    {category === 'commercial' && t('descCommercial', 'Configured for commercial plazas, usable floor area, heavy generators, and trade zoning.')}
                     {!['house', 'land', 'car', 'rental', 'commercial'].includes(category) &&
                       (selectedCategory?.description ||
-                        'Fill in the details, location, photos, and ownership documents to submit this listing for review.')}
+                        t('descGeneric', 'Fill in the details, location, photos, and ownership documents to submit this listing for review.'))}
                   </p>
                 </div>
               </div>
@@ -552,7 +555,7 @@ export const PostListingScreen: React.FC = () => {
             {/* Representation Model */}
             <div className="flex flex-col gap-2 pt-1">
               <label className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-                Representation Model
+                {t('representationModel', 'Representation Model')}
               </label>
               <div
                 onClick={() => setSellingModel('broker')}
@@ -567,10 +570,10 @@ export const PostListingScreen: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-on-surface">Assign to a Broker</span>
+                    <span className="text-sm font-bold text-on-surface">{t('assignBroker', 'Assign to a Broker')}</span>
                   </div>
                   <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
-                    The broker coordinates buyer inquiries, site visits, and the deal workflow.
+                    {t('assignBrokerDesc', 'The broker coordinates buyer inquiries, site visits, and the deal workflow.')}
                   </p>
                 </div>
               </div>
@@ -587,9 +590,9 @@ export const PostListingScreen: React.FC = () => {
                   <span className="material-symbols-outlined text-[20px]">person</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-sm font-bold text-on-surface">Direct Owner Listing</span>
+                  <span className="text-sm font-bold text-on-surface">{t('directOwner', 'Direct Owner Listing')}</span>
                   <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
-                    List directly as the owner. You provide the title documents and coordinate site visits.
+                    {t('directOwnerDesc', 'List directly as the owner. You provide the title documents and coordinate site visits.')}
                   </p>
                 </div>
               </div>
@@ -602,7 +605,7 @@ export const PostListingScreen: React.FC = () => {
           <div className="flex flex-col gap-4">
             {/* Common: Headline Title */}
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-on-surface">Listing Headline / Title</label>
+              <label className="text-xs font-bold text-on-surface">{t('listingHeadlineTitle', 'Listing Headline / Title')}</label>
               <input
                 type="text"
                 value={title}
@@ -615,19 +618,19 @@ export const PostListingScreen: React.FC = () => {
             {/* Pricing & Country Row */}
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-bold text-on-surface">Transaction Type</label>
+                <label className="text-xs font-bold text-on-surface">{t('transactionType', 'Transaction Type')}</label>
                 <select
                   value={transactionType}
                   onChange={(e) => setTransactionType(e.target.value as 'sale' | 'rent')}
                   className="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs sm:text-sm font-semibold outline-none"
                 >
-                  <option value="sale">For Sale (Fixed Price)</option>
-                  <option value="rent">For Rent (Monthly)</option>
+                  <option value="sale">{t('forSaleOption', 'For Sale (Fixed Price)')}</option>
+                  <option value="rent">{t('forRentOption', 'For Rent (Monthly)')}</option>
                 </select>
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-bold text-on-surface">Country Jurisdiction</label>
+                <label className="text-xs font-bold text-on-surface">{t('countryJurisdiction', 'Country Jurisdiction')}</label>
                 <select
                   value={listingCountry}
                   onChange={(e) => {
@@ -650,7 +653,7 @@ export const PostListingScreen: React.FC = () => {
 
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-on-surface">
-                {transactionType === 'rent' ? 'Monthly Rent' : 'Asking Price'} ({SUPPORTED_COUNTRIES[listingCountry]?.currency || 'USD'})
+                {transactionType === 'rent' ? t('monthlyRentLabel', 'Monthly Rent') : t('askingPriceShort', 'Asking Price')} ({SUPPORTED_COUNTRIES[listingCountry]?.currency || 'USD'})
               </label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary font-bold">
@@ -667,7 +670,7 @@ export const PostListingScreen: React.FC = () => {
               </div>
               {price.trim() !== '' && (
                 <span className="text-[11px] text-outline">
-                  {formatPrice(Number(price) || 0)} {transactionType === 'rent' ? '/ month' : ''}
+                  {formatPrice(Number(price) || 0)} {transactionType === 'rent' ? t('perMonth', '/ month') : ''}
                 </span>
               )}
             </div>
@@ -683,6 +686,21 @@ export const PostListingScreen: React.FC = () => {
               />
             </div>
 
+            {/* Common: Time Available for Access */}
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-bold text-on-surface">{t('timeAvailableLabel', 'Time Available for Property Access')}</label>
+              <input
+                type="time"
+                value={timeAvailable}
+                onChange={(e) => setTimeAvailable(e.target.value)}
+                placeholder={t('timeAvailablePlaceholder', 'e.g. 09:00')}
+                className="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-primary/20"
+              />
+              <p className="text-[11px] text-on-surface-variant mt-0.5">
+                {t('timeAvailableHelp', 'When you can enter or show the property to interested buyers or renters.')}
+              </p>
+            </div>
+
             {/* DYNAMIC FIELDS PER CATEGORY */}
 
             {/* 1. HOUSE / VILLA */}
@@ -691,40 +709,40 @@ export const PostListingScreen: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-lg">home</span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                    Villa & Compound Specifications
+                    {t('villaCompoundSpecs', 'Villa & Compound Specifications')}
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Bedrooms</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('bedroomsLabel', 'Bedrooms')}</label>
                     <input
                       type="number"
                       min={0}
                       value={beds}
                       onChange={(e) => setBeds(e.target.value)}
-                      placeholder="e.g. 4"
+                      placeholder={t('bedsPlaceholder', 'e.g. 4')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Bathrooms</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('bathroomsLabel', 'Bathrooms')}</label>
                     <input
                       type="number"
                       min={0}
                       value={baths}
                       onChange={(e) => setBaths(e.target.value)}
-                      placeholder="e.g. 3"
+                      placeholder={t('bathsPlaceholder', 'e.g. 3')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Lot Area</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('lotAreaLabel', 'Lot Area')}</label>
                     <input
                       type="text"
                       value={areaSize}
                       onChange={(e) => setAreaSize(e.target.value)}
-                      placeholder="e.g. 380 sqm"
+                      placeholder={t('lotAreaPlaceholder', 'e.g. 380 sqm')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -732,22 +750,22 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Stories / Floors</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('storiesFloorsLabel', 'Stories / Floors')}</label>
                     <input
                       type="text"
                       value={floors}
                       onChange={(e) => setFloors(e.target.value)}
-                      placeholder="e.g. 2 Floors"
+                      placeholder={t('storiesFloorsPlaceholder', 'e.g. 2 Floors')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Garage Parking</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('garageParkingLabel', 'Garage Parking')}</label>
                     <input
                       type="text"
                       value={garage}
                       onChange={(e) => setGarage(e.target.value)}
-                      placeholder="e.g. 2 Cars"
+                      placeholder={t('garageParkingPlaceholder', 'e.g. 2 Cars')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -755,22 +773,22 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Water Supply</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('waterSupplyLabel', 'Water Supply')}</label>
                     <input
                       type="text"
                       value={waterSource}
                       onChange={(e) => setWaterSource(e.target.value)}
-                      placeholder="e.g. Borehole water"
+                      placeholder={t('waterSupplyPlaceholder', 'e.g. Borehole water')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Power / Electricity</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('powerElectricityLabel', 'Power / Electricity')}</label>
                     <input
                       type="text"
                       value={powerSource}
                       onChange={(e) => setPowerSource(e.target.value)}
-                      placeholder="e.g. Solar and city grid"
+                      placeholder={t('powerElectricityPlaceholder', 'e.g. Solar and city grid')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -784,28 +802,28 @@ export const PostListingScreen: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-secondary text-lg">square_foot</span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                    Land Parcel & Cadastral Boos Specs
+                    {t('landParcelSpecs', 'Land Parcel & Cadastral Boos Specs')}
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Plot Dimensions (Cabbir)</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('plotDimensionsLabel', 'Plot Dimensions (Cabbir)')}</label>
                     <input
                       type="text"
                       value={plotDimensions}
                       onChange={(e) => setPlotDimensions(e.target.value)}
-                      placeholder="e.g. 20m x 20m"
+                      placeholder={t('plotDimensionsPlaceholder', 'e.g. 20m x 20m')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Total Land Area</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('totalLandAreaLabel', 'Total Land Area')}</label>
                     <input
                       type="text"
                       value={areaSize}
                       onChange={(e) => setAreaSize(e.target.value)}
-                      placeholder="e.g. 400 sqm"
+                      placeholder={t('totalLandAreaPlaceholder', 'e.g. 400 sqm')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -813,57 +831,57 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Zoning Classification</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('zoningClassificationLabel', 'Zoning Classification')}</label>
                     <select
                       value={zoning}
                       onChange={(e) => setZoning(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select zoning')}</option>
-                      <option value="Residential (Guryo Deggan)">Residential (Guryo Deggan)</option>
-                      <option value="Commercial (Goobo Ganacsi)">Commercial (Goobo Ganacsi)</option>
-                      <option value="Mixed Use (Degmo & Ganacsi)">Mixed Use (Degmo & Ganacsi)</option>
-                      <option value="Agricultural (Beer)">Agricultural (Beer)</option>
-                      <option value="Industrial / Warehouse (Bakhaar)">Industrial / Warehouse (Bakhaar)</option>
+                      <option value="Residential (Guryo Deggan)">{t('zoningResidential', 'Residential (Guryo Deggan)')}</option>
+                      <option value="Commercial (Goobo Ganacsi)">{t('zoningCommercial', 'Commercial (Goobo Ganacsi)')}</option>
+                      <option value="Mixed Use (Degmo & Ganacsi)">{t('zoningMixed', 'Mixed Use (Degmo & Ganacsi)')}</option>
+                      <option value="Agricultural (Beer)">{t('zoningAgricultural', 'Agricultural (Beer)')}</option>
+                      <option value="Industrial / Warehouse (Bakhaar)">{t('zoningIndustrial', 'Industrial / Warehouse (Bakhaar)')}</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Cadastral Beacons Survey</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('beaconsSurveyLabel', 'Cadastral Beacons Survey')}</label>
                     <select
                       value={beaconsStatus}
                       onChange={(e) => setBeaconsStatus(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select status')}</option>
-                      <option value="Cadastral Beacons Marked & Surveyed">Cadastral Beacons Marked & Surveyed</option>
-                      <option value="GPS Corner Pegs Installed">GPS Corner Pegs Installed</option>
-                      <option value="Municipal Boundary Verified">Municipal Boundary Verified</option>
+                      <option value="Cadastral Beacons Marked & Surveyed">{t('beaconsMarked', 'Cadastral Beacons Marked & Surveyed')}</option>
+                      <option value="GPS Corner Pegs Installed">{t('gpsPegs', 'GPS Corner Pegs Installed')}</option>
+                      <option value="Municipal Boundary Verified">{t('municipalVerified', 'Municipal Boundary Verified')}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Boundary / Fencing</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('boundaryFencingLabel', 'Boundary / Fencing')}</label>
                     <select
                       value={boundaryFencing}
                       onChange={(e) => setBoundaryFencing(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select boundary type')}</option>
-                      <option value="Perimeter Stone Walled (Darbi Leh)">Perimeter Stone Walled (Darbi Leh)</option>
-                      <option value="Walled & Gated (Darbi & Albaab)">Walled & Gated (Darbi & Albaab)</option>
-                      <option value="Wire Fenced Boundary">Wire Fenced Boundary</option>
-                      <option value="Open Demarcated Plot (Banaan)">Open Demarcated Plot (Banaan)</option>
+                      <option value="Perimeter Stone Walled (Darbi Leh)">{t('boundaryStoneWalled', 'Perimeter Stone Walled (Darbi Leh)')}</option>
+                      <option value="Walled & Gated (Darbi & Albaab)">{t('boundaryWalledGated', 'Walled & Gated (Darbi & Albaab)')}</option>
+                      <option value="Wire Fenced Boundary">{t('boundaryWireFenced', 'Wire Fenced Boundary')}</option>
+                      <option value="Open Demarcated Plot (Banaan)">{t('boundaryOpenPlot', 'Open Demarcated Plot (Banaan)')}</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Road Access</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('roadAccessLabel', 'Road Access')}</label>
                     <input
                       type="text"
                       value={roadAccess}
                       onChange={(e) => setRoadAccess(e.target.value)}
-                      placeholder="e.g. 15m paved access road"
+                      placeholder={t('roadAccessPlaceholder', 'e.g. 15m paved access road')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -877,28 +895,28 @@ export const PostListingScreen: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-lg">directions_car</span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                    Vehicle Specifications & Customs Status
+                    {t('vehicleSpecs', 'Vehicle Specifications & Customs Status')}
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Make & Model</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('makeModelLabel', 'Make & Model')}</label>
                     <input
                       type="text"
                       value={makeModel}
                       onChange={(e) => setMakeModel(e.target.value)}
-                      placeholder="e.g. Toyota Land Cruiser"
+                      placeholder={t('makeModelPlaceholder', 'e.g. Toyota Land Cruiser')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Model Year</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('modelYearLabel', 'Model Year')}</label>
                     <input
                       type="text"
                       value={carYear}
                       onChange={(e) => setCarYear(e.target.value)}
-                      placeholder="e.g. 2023"
+                      placeholder={t('modelYearPlaceholder', 'e.g. 2023')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -906,67 +924,67 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Mileage</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('mileageLabel', 'Mileage')}</label>
                     <input
                       type="text"
                       value={mileage}
                       onChange={(e) => setMileage(e.target.value)}
-                      placeholder="e.g. 42,000 km"
+                      placeholder={t('mileagePlaceholder', 'e.g. 42,000 km')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Transmission</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('transmissionLabel', 'Transmission')}</label>
                     <select
                       value={transmission}
                       onChange={(e) => setTransmission(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select')}</option>
-                      <option value="Automatic">Automatic</option>
-                      <option value="Manual">Manual</option>
+                      <option value="Automatic">{t('transmissionAutomatic', 'Automatic')}</option>
+                      <option value="Manual">{t('transmissionManual', 'Manual')}</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Fuel Type</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('fuelTypeLabel', 'Fuel Type')}</label>
                     <select
                       value={fuelType}
                       onChange={(e) => setFuelType(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select')}</option>
-                      <option value="Diesel">Diesel</option>
-                      <option value="Petrol">Petrol</option>
-                      <option value="Hybrid">Hybrid</option>
+                      <option value="Diesel">{t('fuelDiesel', 'Diesel')}</option>
+                      <option value="Petrol">{t('fuelPetrol', 'Petrol')}</option>
+                      <option value="Hybrid">{t('fuelHybrid', 'Hybrid')}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Drive System</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('driveSystemLabel', 'Drive System')}</label>
                     <select
                       value={driveType}
                       onChange={(e) => setDriveType(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select')}</option>
-                      <option value="4WD / 4x4 Full-Time">4WD / 4x4 Full-Time</option>
-                      <option value="All-Wheel Drive (AWD)">All-Wheel Drive (AWD)</option>
-                      <option value="Rear-Wheel Drive (RWD)">Rear-Wheel Drive (RWD)</option>
+                      <option value="4WD / 4x4 Full-Time">{t('drive4wd', '4WD / 4x4 Full-Time')}</option>
+                      <option value="All-Wheel Drive (AWD)">{t('driveAwd', 'All-Wheel Drive (AWD)')}</option>
+                      <option value="Rear-Wheel Drive (RWD)">{t('driveRwd', 'Rear-Wheel Drive (RWD)')}</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Port Customs Duty (Kastamka)</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('customsDutyLabel', 'Port Customs Duty (Kastamka)')}</label>
                     <select
                       value={customsStatus}
                       onChange={(e) => setCustomsStatus(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select status')}</option>
-                      <option value="100% Port Duty Cleared & Road Tax Paid">100% Duty Cleared & Road Tax Paid</option>
-                      <option value="In Bonded Yard (Customs Clearance Upon Sale)">Bonded Yard (Upon Sale)</option>
-                      <option value="Direct Port Import Delivery">Direct Port Import Delivery</option>
+                      <option value="100% Port Duty Cleared & Road Tax Paid">{t('customsCleared', '100% Duty Cleared & Road Tax Paid')}</option>
+                      <option value="In Bonded Yard (Customs Clearance Upon Sale)">{t('customsBonded', 'Bonded Yard (Upon Sale)')}</option>
+                      <option value="Direct Port Import Delivery">{t('customsDirect', 'Direct Port Import Delivery')}</option>
                     </select>
                   </div>
                 </div>
@@ -979,40 +997,40 @@ export const PostListingScreen: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-secondary text-lg">vpn_key</span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                    Apartment & Tenancy Terms
+                    {t('apartmentTenancy', 'Apartment & Tenancy Terms')}
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Bedrooms</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('bedroomsLabel', 'Bedrooms')}</label>
                     <input
                       type="number"
                       min={0}
                       value={rentalBeds}
                       onChange={(e) => setRentalBeds(e.target.value)}
-                      placeholder="e.g. 3"
+                      placeholder={t('bedsPlaceholder', 'e.g. 3')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Bathrooms</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('bathroomsLabel', 'Bathrooms')}</label>
                     <input
                       type="number"
                       min={0}
                       value={rentalBaths}
                       onChange={(e) => setRentalBaths(e.target.value)}
-                      placeholder="e.g. 2"
+                      placeholder={t('bathsPlaceholder', 'e.g. 2')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Unit Area</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('unitAreaLabel', 'Unit Area')}</label>
                     <input
                       type="text"
                       value={areaSize}
                       onChange={(e) => setAreaSize(e.target.value)}
-                      placeholder="e.g. 160 sqm"
+                      placeholder={t('unitAreaPlaceholder', 'e.g. 160 sqm')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -1020,25 +1038,25 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Furnishing Status</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('furnishingStatusLabel', 'Furnishing Status')}</label>
                     <select
                       value={furnishing}
                       onChange={(e) => setFurnishing(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select furnishing')}</option>
-                      <option value="Fully Furnished (Qalabaysan)">Fully Furnished (Qalabaysan)</option>
-                      <option value="Semi-Furnished">Semi-Furnished</option>
-                      <option value="Unfurnished">Unfurnished</option>
+                      <option value="Fully Furnished (Qalabaysan)">{t('furnishingFully', 'Fully Furnished (Qalabaysan)')}</option>
+                      <option value="Semi-Furnished">{t('furnishingSemi', 'Semi-Furnished')}</option>
+                      <option value="Unfurnished">{t('furnishingUnfurnished', "Unfurnished")}</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Floor Level</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('floorLevelLabel', 'Floor Level')}</label>
                     <input
                       type="text"
                       value={floorLevel}
                       onChange={(e) => setFloorLevel(e.target.value)}
-                      placeholder="e.g. 3rd Floor (with Elevator)"
+                      placeholder={t('floorLevelPlaceholder', 'e.g. 3rd Floor (with Elevator)')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -1046,26 +1064,26 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Security Deposit</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('securityDepositLabel', 'Security Deposit')}</label>
                     <input
                       type="text"
                       value={securityDeposit}
                       onChange={(e) => setSecurityDeposit(e.target.value)}
-                      placeholder="e.g. 1 month rent"
+                      placeholder={t('securityDepositPlaceholder', 'e.g. 1 month rent')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Minimum Lease</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('minimumLeaseLabel', 'Minimum Lease')}</label>
                     <select
                       value={leaseTerm}
                       onChange={(e) => setLeaseTerm(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select lease term')}</option>
-                      <option value="6 Months Minimum">6 Months Minimum</option>
-                      <option value="1 Year Lease">1 Year Lease</option>
-                      <option value="Month-to-Month (Flexible)">Month-to-Month (Flexible)</option>
+                      <option value="6 Months Minimum">{t('lease6Months', '6 Months Minimum')}</option>
+                      <option value="1 Year Lease">{t('lease1Year', '1 Year Lease')}</option>
+                      <option value="Month-to-Month (Flexible)">{t('leaseFlexible', 'Month-to-Month (Flexible)')}</option>
                     </select>
                   </div>
                 </div>
@@ -1078,33 +1096,33 @@ export const PostListingScreen: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-lg">apartment</span>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                    Commercial Plaza & Building Specs
+                    {t('commercialSpecs', 'Commercial Plaza & Building Specs')}
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Commercial Type</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('commercialTypeLabel', 'Commercial Type')}</label>
                     <select
                       value={commercialType}
                       onChange={(e) => setCommercialType(e.target.value)}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     >
                       <option value="">{t('selectOption', 'Select type')}</option>
-                      <option value="Commercial Retail & Office Plaza">Retail & Office Plaza</option>
-                      <option value="Stand-Alone Commercial Building">Commercial Building</option>
-                      <option value="Warehouse & Storage (Bakhaar)">Warehouse & Storage</option>
-                      <option value="Hotel & Guesthouse Facility">Hotel & Guesthouse</option>
-                      <option value="Corporate Office Floor">Corporate Office Floor</option>
+                      <option value="Commercial Retail & Office Plaza">{t('commercialRetail', 'Retail & Office Plaza')}</option>
+                      <option value="Stand-Alone Commercial Building">{t('commercialBuilding', 'Commercial Building')}</option>
+                      <option value="Warehouse & Storage (Bakhaar)">{t('commercialWarehouse', 'Warehouse & Storage')}</option>
+                      <option value="Hotel & Guesthouse Facility">{t('commercialHotel', 'Hotel & Guesthouse')}</option>
+                      <option value="Corporate Office Floor">{t('commercialOfficeFloor', 'Corporate Office Floor')}</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Total Usable Area</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('totalUsableAreaLabel', 'Total Usable Area')}</label>
                     <input
                       type="text"
                       value={areaSize}
                       onChange={(e) => setAreaSize(e.target.value)}
-                      placeholder="e.g. 850 sqm"
+                      placeholder={t('totalUsableAreaPlaceholder', 'e.g. 850 sqm')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -1112,22 +1130,22 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Stories / Floors</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('storiesFloorsLabel', 'Stories / Floors')}</label>
                     <input
                       type="text"
                       value={commercialFloors}
                       onChange={(e) => setCommercialFloors(e.target.value)}
-                      placeholder="e.g. 4 Stories"
+                      placeholder={t('storiesFloorsPlaceholderCommercial', 'e.g. 4 Stories')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Dedicated Parking</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('dedicatedParkingLabel', 'Dedicated Parking')}</label>
                     <input
                       type="text"
                       value={parkingBays}
                       onChange={(e) => setParkingBays(e.target.value)}
-                      placeholder="e.g. 12 Dedicated Bays"
+                      placeholder={t('dedicatedParkingPlaceholder', 'e.g. 12 Dedicated Bays')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -1135,22 +1153,22 @@ export const PostListingScreen: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Backup Generator</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('backupGeneratorLabel', 'Backup Generator')}</label>
                     <input
                       type="text"
                       value={powerGenerator}
                       onChange={(e) => setPowerGenerator(e.target.value)}
-                      placeholder="e.g. 150kVA Standby Generator"
+                      placeholder={t('backupGeneratorPlaceholder', 'e.g. 150kVA Standby Generator')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">Street Frontage</label>
+                    <label className="text-[11px] font-bold text-on-surface">{t('streetFrontageLabel', 'Street Frontage')}</label>
                     <input
                       type="text"
                       value={streetFrontage}
                       onChange={(e) => setStreetFrontage(e.target.value)}
-                      placeholder="e.g. Main Commercial Boulevard"
+                      placeholder={t('streetFrontagePlaceholder', 'e.g. Main Commercial Boulevard')}
                       className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
                     />
                   </div>
@@ -1165,26 +1183,26 @@ export const PostListingScreen: React.FC = () => {
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-on-surface">
-                {category === 'car' ? 'Inspection Yard / Location City' : 'City / Municipal District'}
+                {category === 'car' ? t('inspectionYardLabel', 'Inspection Yard / Location City') : t('cityDistrictLabel', 'City / Municipal District')}
               </label>
               <input
                 type="text"
                 value={locationName}
                 onChange={(e) => setLocationName(e.target.value)}
-                placeholder="e.g. Hodhan, Mogadishu or Westlands, Nairobi"
+                placeholder={t('locationPlaceholder2', 'e.g. Hodhan, Mogadishu or Westlands, Nairobi')}
                 className="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-on-surface">
-                {category === 'car' ? 'Showroom / Physical Yard Address' : 'Detailed Address & Landmark Coordinates'}
+                {category === 'car' ? t('showroomAddressLabel', 'Showroom / Physical Yard Address') : t('detailedAddressLabel', 'Detailed Address & Landmark Coordinates')}
               </label>
               <input
                 type="text"
                 value={streetAddress}
                 onChange={(e) => setStreetAddress(e.target.value)}
-                placeholder="e.g. KM4 Roundabout, Wadada Maka Al-Mukarama"
+                placeholder={t('addressPlaceholder', 'e.g. KM4 Roundabout, Wadada Maka Al-Mukarama')}
                 className="w-full p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
@@ -1193,12 +1211,12 @@ export const PostListingScreen: React.FC = () => {
               <span className="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span>
               <div>
                 <h4 className="text-xs font-bold text-on-surface">
-                  {category === 'car' ? 'Vehicle Inspection Verification Notice' : 'Cadastral Boundary Mapping Notice'}
+                  {category === 'car' ? t('vehicleInspectionNotice', 'Vehicle Inspection Verification Notice') : t('cadastralMappingNotice', 'Cadastral Boundary Mapping Notice')}
                 </h4>
                 <p className="text-[11px] text-on-surface-variant mt-0.5 leading-relaxed">
                   {category === 'car'
-                    ? 'Physical vehicle chassis inspection and mechanical audit will take place at this designated address prior to escrow finalization.'
-                    : 'Exact geographic beacon coordinates will be cross-referenced with municipal cadastral maps by an authorized title examiner during the audit.'}
+                    ? t('vehicleInspectionNoticeDesc', 'Physical vehicle chassis inspection and mechanical audit will take place at this designated address prior to escrow finalization.')
+                    : t('cadastralMappingNoticeDesc', 'Exact geographic beacon coordinates will be cross-referenced with municipal cadastral maps by an authorized title examiner during the audit.')}
                 </p>
               </div>
             </div>
@@ -1210,7 +1228,7 @@ export const PostListingScreen: React.FC = () => {
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-on-surface">
-                {category.toUpperCase()} Media Photos ({photos.length})
+                {category.toUpperCase()} {t('mediaPhotosLabel', 'Media Photos')} ({photos.length})
               </label>
               <label className="text-xs text-primary font-bold flex items-center gap-1 hover:underline cursor-pointer">
                 <span className="material-symbols-outlined text-base">add_photo_alternate</span>
@@ -1252,7 +1270,7 @@ export const PostListingScreen: React.FC = () => {
                     <img alt={`${category} ${i + 1}`} className="w-full h-full object-cover" src={photoUrl} />
                     {i === 0 && (
                       <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-primary text-on-primary text-[9px] font-bold">
-                        Cover Photo
+                        {t('coverPhoto', 'Cover Photo')}
                       </span>
                     )}
                     <button
@@ -1276,7 +1294,7 @@ export const PostListingScreen: React.FC = () => {
 
             <div className="p-3 rounded-xl bg-surface-container-low text-xs text-on-surface-variant flex items-center gap-2 border border-outline-variant/15">
               <span className="material-symbols-outlined text-primary text-base">info</span>
-              <span>Images must clearly reflect the actual {category} without misleading filters.</span>
+              <span>{t('imagesReflectPrefix', 'Images must clearly reflect the actual')} {category} {t('imagesReflectSuffix', 'without misleading filters.')}</span>
             </div>
           </div>
         )}
@@ -1289,34 +1307,34 @@ export const PostListingScreen: React.FC = () => {
                 <span className="material-symbols-outlined text-primary text-xl">workspace_premium</span>
                 <h3 className="text-sm font-bold text-primary">
                   {category === 'car'
-                    ? 'Vehicle Title & Customs Documents'
+                    ? t('vehicleTitleDocs', 'Vehicle Title & Customs Documents')
                     : category === 'rental'
-                    ? 'Tenancy & Ownership Documents'
+                    ? t('tenancyOwnershipDocs', 'Tenancy & Ownership Documents')
                     : category === 'commercial'
-                    ? 'Commercial Property Documents'
-                    : 'Title Deed Documents'}
+                    ? t('commercialPropertyDocs', 'Commercial Property Documents')
+                    : t('titleDeedDocs', 'Title Deed Documents')}
                 </h3>
               </div>
               <p className="text-xs text-on-surface-variant leading-relaxed">
                 {category === 'car'
-                  ? 'Provide the logbook number and customs clearance receipts.'
+                  ? t('vehicleTitleDocsDesc', 'Provide the logbook number and customs clearance receipts.')
                   : category === 'rental'
-                  ? 'Provide the titleholder registration or tenancy agreement.'
+                  ? t('tenancyDocsDesc', 'Provide the titleholder registration or tenancy agreement.')
                   : category === 'commercial'
-                  ? 'Provide the commercial title documents and operating licenses.'
-                  : 'Provide the registry reference and supporting documents.'}
+                  ? t('commercialDocsDesc', 'Provide the commercial title documents and operating licenses.')
+                  : t('titleDeedDocsDesc', 'Provide the registry reference and supporting documents.')}
               </p>
             </div>
 
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-on-surface">
                 {category === 'car'
-                  ? 'Chassis / VIN & Plate Registration Number'
+                  ? t('chassisVinLabel', 'Chassis / VIN & Plate Registration Number')
                   : category === 'rental'
-                  ? 'Tenancy Agreement / Title Registry Filing Number'
+                  ? t('tenancyAgreementLabel', 'Tenancy Agreement / Title Registry Filing Number')
                   : category === 'commercial'
-                  ? 'Commercial Building Cadastral Filing Number'
-                  : 'Title Registry Filing Number'}
+                  ? t('commercialFilingLabel', 'Commercial Building Cadastral Filing Number')
+                  : t('titleRegistryFilingLabel', 'Title Registry Filing Number')}
               </label>
               <input
                 type="text"
@@ -1329,7 +1347,7 @@ export const PostListingScreen: React.FC = () => {
 
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-on-surface">
-                {category === 'car' ? 'Issuing Transport & Port Customs Authority' : 'Issuing Land / Municipal Authority'}
+                {category === 'car' ? t('issuingTransportLabel', 'Issuing Transport & Port Customs Authority') : t('issuingLandLabel', 'Issuing Land / Municipal Authority')}
               </label>
               <input
                 type="text"
@@ -1342,7 +1360,7 @@ export const PostListingScreen: React.FC = () => {
 
             <div className="flex flex-col gap-1">
               <label className="text-xs font-bold text-on-surface">
-                {category === 'car' ? 'Vehicle Logbook & Customs Document File' : 'Official Document Reference File'}
+                {category === 'car' ? t('vehicleLogbookLabel', 'Vehicle Logbook & Customs Document File') : t('officialDocRefLabel', 'Official Document Reference File')}
               </label>
               <div className="flex items-center gap-2 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/20">
                 <span className="material-symbols-outlined text-primary text-lg">description</span>
@@ -1391,7 +1409,7 @@ export const PostListingScreen: React.FC = () => {
               onClick={handlePrevStep}
               className="px-4 py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold cursor-pointer hover:bg-surface-container-high transition-colors"
             >
-              {t('back', 'Previous')}
+              {t('previousLabel', 'Previous')}
             </button>
           )}
 
@@ -1401,7 +1419,7 @@ export const PostListingScreen: React.FC = () => {
               onClick={handleNextStep}
               className="flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-98 transition-all cursor-pointer hover:bg-tertiary-container"
             >
-              <span>{t('seeAll', 'Continue')} ({currentStep + 1}/5)</span>
+              <span>{t('continueLabel', 'Continue')} ({currentStep + 1}/5)</span>
               <span className="material-symbols-outlined text-base rtl:rotate-180">arrow_forward</span>
             </button>
           ) : (

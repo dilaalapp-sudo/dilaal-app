@@ -1311,6 +1311,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       countryCode: newListingData.countryCode || selectedCountry,
       location: newListingData.location || '',
       locationDetails: newListingData.locationDetails || '',
+      timeAvailable: newListingData.timeAvailable,
       registryNumber: newListingData.registryNumber || '',
       beds: newListingData.beds,
       baths: newListingData.baths,
