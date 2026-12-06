@@ -128,16 +128,29 @@ export const SearchScreen: React.FC = () => {
     return 0; // featured
   });
 
-  // Map pins derived from real listing coordinates; (0,0) means "no coordinates"
+  // Map pins derived from real listing coordinates; fall back to city centre
+  // coordinates when a listing has no GPS (0,0) so every property appears.
   const mappableListings = useMemo(
     () =>
       filteredListings
-        .filter(
-          (item) =>
+        .map((item) => {
+          if (
             Number.isFinite(item.lat) &&
             Number.isFinite(item.lng) &&
             !(item.lat === 0 && item.lng === 0)
-        )
+          ) {
+            return { ...item, lat: item.lat, lng: item.lng };
+          }
+          // Try to find city coordinates from the location string
+          const locLower = item.location.toLowerCase();
+          for (const [city, coords] of Object.entries(CITY_COORDINATES)) {
+            if (locLower.includes(city)) {
+              return { ...item, lat: coords[0], lng: coords[1] };
+            }
+          }
+          // Default to Mogadishu if no match
+          return { ...item, lat: CITY_COORDINATES.mogadishu[0], lng: CITY_COORDINATES.mogadishu[1] };
+        })
         .slice(0, 8),
     [filteredListings]
   );

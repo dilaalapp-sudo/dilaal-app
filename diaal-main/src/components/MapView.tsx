@@ -169,17 +169,26 @@ export const MapView: React.FC<MapViewProps> = ({
   selectedCountryCode = 'all',
   height = '600px',
 }) => {
-  // Filter pins to valid coordinates
+  // Filter pins to valid coordinates; fall back to city centre for (0,0)
   const pins = useMemo(
     () =>
       listings
-        .filter(
-          (l) =>
+        .map((l) => {
+          if (
             Number.isFinite(l.lat) &&
             Number.isFinite(l.lng) &&
             !(l.lat === 0 && l.lng === 0)
-        )
-        .map((l) => ({ id: l.id, lat: l.lat, lng: l.lng, category: l.category })),
+          ) {
+            return { id: l.id, lat: l.lat, lng: l.lng, category: l.category };
+          }
+          const locLower = l.location.toLowerCase();
+          for (const [city, coords] of Object.entries(CITY_COORDINATES)) {
+            if (city !== 'all' && locLower.includes(city)) {
+              return { id: l.id, lat: coords.lat, lng: coords.lng, category: l.category };
+            }
+          }
+          return { id: l.id, lat: 2.0469, lng: 45.3182, category: l.category };
+        }),
     [listings]
   );
 

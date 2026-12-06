@@ -180,13 +180,24 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
     group.clearLayers();
 
     listings.forEach((listing) => {
-      // Coordinates at (0,0) mean "not provided" and must not be plotted
-      if (
-        !Number.isFinite(listing.lat) ||
-        !Number.isFinite(listing.lng) ||
-        (listing.lat === 0 && listing.lng === 0)
-      ) {
-        return;
+      let lat = listing.lat;
+      let lng = listing.lng;
+      // Fall back to city coordinates when no GPS (0,0)
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) {
+        const locLower = listing.location.toLowerCase();
+        let found = false;
+        for (const [city, coords] of Object.entries(CITY_COORDINATES)) {
+          if (city !== 'all' && locLower.includes(city)) {
+            lat = coords.lat;
+            lng = coords.lng;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          lat = 2.0469;
+          lng = 45.3182;
+        }
       }
 
       const isSelected = selectedListingId === listing.id;
@@ -224,7 +235,7 @@ export const RealMapView: React.FC<RealMapViewProps> = ({
         iconAnchor: [55, 36],
       });
 
-      const marker = L.marker([listing.lat, listing.lng], {
+      const marker = L.marker([lat, lng], {
         icon: customIcon,
         zIndexOffset: isSelected ? 1000 : 100,
       });

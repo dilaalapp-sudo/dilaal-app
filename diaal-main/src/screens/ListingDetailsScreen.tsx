@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { useCall } from '../context/CallContext';
 import { DeedModal } from '../components/DeedModal';
 import { ReportModal } from '../components/ReportModal';
 
@@ -20,8 +19,6 @@ export const ListingDetailsScreen: React.FC = () => {
     language,
     t,
   } = useApp();
-
-  const { startCall, session: callSession } = useCall();
 
   const listing =
     listings.find((l) => l.id === selectedListingId) || listings[0];
@@ -485,23 +482,6 @@ export const ListingDetailsScreen: React.FC = () => {
               >
                 <span className="material-symbols-outlined text-[18px]">chat</span>
                 <span>{t('chatBroker', 'Dilaal Chat')}</span>
-              </button>
-              <button
-                onClick={() => {
-                  void startCall({
-                    listingId: listing.id,
-                    brokerId: listing.brokerId,
-                    calleeUserId: broker?.ownerId,
-                    kind: 'audio',
-                    peerName: broker?.name || listing.brokerName,
-                    peerAvatar: listing.brokerAvatar || broker?.avatar,
-                  });
-                }}
-                disabled={Boolean(callSession)}
-                className="h-10 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <span className="material-symbols-outlined text-[18px]">call</span>
-                <span>{t('callBroker', 'Call Desk')}</span>
               </button>
             </div>
 

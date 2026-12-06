@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context/AppContext';
-import { useCall } from '../context/CallContext';
 import { BrokerInbox } from '../components/BrokerInbox';
 import { BuyerInbox } from '../components/BuyerInbox';
 import { uploadChatAttachment } from '../lib/storage';
@@ -36,8 +35,6 @@ export const ChatScreen: React.FC = () => {
     markConversationAsRead,
     t,
   } = useApp();
-
-  const { startCall, session: callSession } = useCall();
 
   const broker = brokers.find((b) => b.id === selectedBrokerId);
 
@@ -295,50 +292,6 @@ export const ChatScreen: React.FC = () => {
                   )}
                 </div>
               </div>
-            </div>
-
-            {/* Live Inspection Calls */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  if (!broker) return;
-                  void startCall({
-                    conversationId: activeConversationId || undefined,
-                    listingId: selectedListingId || undefined,
-                    brokerId: broker.id,
-                    calleeUserId: broker.ownerId,
-                    kind: 'audio',
-                    peerName: broker.name,
-                    peerAvatar: broker.avatar,
-                  });
-                }}
-                disabled={Boolean(callSession)}
-                className="w-9 h-9 rounded-2xl bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-transform active:scale-95 text-primary cursor-pointer border border-outline-variant/20 shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
-                title={t('callBroker', 'Voice Call')}
-              >
-                <span className="material-symbols-outlined text-[19px]">call</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (!broker) return;
-                  void startCall({
-                    conversationId: activeConversationId || undefined,
-                    listingId: selectedListingId || undefined,
-                    brokerId: broker.id,
-                    calleeUserId: broker.ownerId,
-                    kind: 'video',
-                    peerName: broker.name,
-                    peerAvatar: broker.avatar,
-                  });
-                }}
-                disabled={Boolean(callSession)}
-                className="w-9 h-9 rounded-2xl bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-transform active:scale-95 text-primary cursor-pointer border border-outline-variant/20 shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
-                title={t('inspect', 'Live Video Inspection')}
-              >
-                <span className="material-symbols-outlined text-[19px]">videocam</span>
-              </button>
             </div>
           </div>
 

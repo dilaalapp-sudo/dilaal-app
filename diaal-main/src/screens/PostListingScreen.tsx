@@ -846,36 +846,6 @@ export const PostListingScreen: React.FC = () => {
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">{t('beaconsSurveyLabel', 'Cadastral Beacons Survey')}</label>
-                    <select
-                      value={beaconsStatus}
-                      onChange={(e) => setBeaconsStatus(e.target.value)}
-                      className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
-                    >
-                      <option value="">{t('selectOption', 'Select status')}</option>
-                      <option value="Cadastral Beacons Marked & Surveyed">{t('beaconsMarked', 'Cadastral Beacons Marked & Surveyed')}</option>
-                      <option value="GPS Corner Pegs Installed">{t('gpsPegs', 'GPS Corner Pegs Installed')}</option>
-                      <option value="Municipal Boundary Verified">{t('municipalVerified', 'Municipal Boundary Verified')}</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-on-surface">{t('boundaryFencingLabel', 'Boundary / Fencing')}</label>
-                    <select
-                      value={boundaryFencing}
-                      onChange={(e) => setBoundaryFencing(e.target.value)}
-                      className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/20 text-xs font-semibold outline-none"
-                    >
-                      <option value="">{t('selectOption', 'Select boundary type')}</option>
-                      <option value="Perimeter Stone Walled (Darbi Leh)">{t('boundaryStoneWalled', 'Perimeter Stone Walled (Darbi Leh)')}</option>
-                      <option value="Walled & Gated (Darbi & Albaab)">{t('boundaryWalledGated', 'Walled & Gated (Darbi & Albaab)')}</option>
-                      <option value="Wire Fenced Boundary">{t('boundaryWireFenced', 'Wire Fenced Boundary')}</option>
-                      <option value="Open Demarcated Plot (Banaan)">{t('boundaryOpenPlot', 'Open Demarcated Plot (Banaan)')}</option>
-                    </select>
-                  </div>
-                  <div className="flex flex-col gap-1">
                     <label className="text-[11px] font-bold text-on-surface">{t('roadAccessLabel', 'Road Access')}</label>
                     <input
                       type="text"
